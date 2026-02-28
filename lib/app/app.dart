@@ -35,8 +35,7 @@ class MyApp extends StatelessWidget {
                 navigationController,
             ]),
 
-            // _ replace context and child here (AnimatedBuilder signature >>> Widget Function(BuildContext context, Widget? child))
-            builder: (_, _) {
+            builder: (_, __) {
 
                 final pages = [
 
@@ -61,7 +60,7 @@ class MyApp extends StatelessWidget {
                             themeController: themeController,
                         ),
 
-                        body: pages[navigationController.index],
+                        pages: pages,
 
                         index: navigationController.index,
 

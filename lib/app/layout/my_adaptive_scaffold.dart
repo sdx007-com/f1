@@ -4,7 +4,7 @@ class MyAdaptiveScaffold extends StatelessWidget {
 
     final PreferredSizeWidget header;
 
-    final Widget body;
+    final List<Widget> pages;
 
     final int index;
 
@@ -16,7 +16,7 @@ class MyAdaptiveScaffold extends StatelessWidget {
 
         required this.header,
 
-        required this.body,
+        required this.pages,
 
         required this.index,
 
@@ -39,13 +39,21 @@ class MyAdaptiveScaffold extends StatelessWidget {
         return _mobile(context);
     }
 
+    Widget _body() {
+
+        return IndexedStack(
+            index: index,
+            children: pages,
+        );
+    }
+
     Widget _mobile(BuildContext context) {
 
         return Scaffold(
 
             appBar: header,
 
-            body: body,
+            body: _body(),
 
             bottomNavigationBar: BottomNavigationBar(
 
@@ -109,7 +117,7 @@ class MyAdaptiveScaffold extends StatelessWidget {
                         ],
                     ),
 
-                    Expanded(child: body),
+                    Expanded(child: _body()),
                 ],
             ),
         );
@@ -152,7 +160,7 @@ class MyAdaptiveScaffold extends StatelessWidget {
                         ],
                     ),
 
-                    Expanded(child: body),
+                    Expanded(child: _body()),
                 ],
             ),
         );
