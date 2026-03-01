@@ -35,7 +35,7 @@ class MyApp extends StatelessWidget {
                 navigationController,
             ]),
 
-            builder: (_, __) {
+            builder: (_, _) {
 
                 final pages = [
 
