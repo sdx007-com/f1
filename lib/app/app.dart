@@ -10,54 +10,44 @@ import 'navigation/my_navigation_controller.dart';
 import 'theme/my_theme_controller.dart';
 
 class MyApp extends StatelessWidget {
+  const MyApp({
+    required this.themeController,
+    required this.navigationController,
+    super.key,
+  });
 
-    const MyApp({
+  final MyThemeController themeController;
+  final MyNavigationController navigationController;
 
-        required this.themeController, required this.navigationController, super.key,
-    });
+  static const List<Widget> _pages = [HomePage(), Page1Page(), Page2Page()];
 
-    final MyThemeController themeController;
-    final MyNavigationController navigationController;
-
-    static const List<Widget> _pages = [
-        HomePage(),
-        Page1Page(),
-        Page2Page(),
-    ];
-
-    @override
-    Widget build(BuildContext context) {
-
-        return AnimatedBuilder(
-            animation: themeController,
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: themeController,
+      builder: (_, _) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          themeMode: themeController.themeMode,
+          theme: themeController.lightTheme,
+          darkTheme: themeController.darkTheme,
+          routes: {
+            '/theme-settings': (_) =>
+                ThemeSettingsPage(themeController: themeController),
+          },
+          home: AnimatedBuilder(
+            animation: navigationController,
             builder: (_, _) {
-
-                return MaterialApp(
-                    debugShowCheckedModeBanner: false,
-                    themeMode: themeController.themeMode,
-                    theme: themeController.lightTheme,
-                    darkTheme: themeController.darkTheme,
-                    routes: {
-                        '/theme-settings': (_) => ThemeSettingsPage(
-                            themeController: themeController,
-                        ),
-                    },
-                    home: AnimatedBuilder(
-                        animation: navigationController,
-                        builder: (_, _) {
-
-                            return MyAdaptiveScaffold(
-                                header: MyAppHeader(
-                                    themeController: themeController,
-                                ),
-                                pages: _pages,
-                                index: navigationController.index,
-                                onNavigation: navigationController.setIndex,
-                            );
-                        },
-                    ),
-                );
+              return MyAdaptiveScaffold(
+                header: MyAppHeader(themeController: themeController),
+                pages: _pages,
+                index: navigationController.index,
+                onNavigation: navigationController.setIndex,
+              );
             },
+          ),
         );
-    }
+      },
+    );
+  }
 }

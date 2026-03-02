@@ -7,95 +7,80 @@ import 'my_theme_palette.dart';
 import 'my_theme_typography.dart';
 
 class MyThemeController extends ChangeNotifier {
+  MyThemeConfig _config = const MyThemeConfig();
 
-    MyThemeConfig _config = const MyThemeConfig();
+  ThemeData? _cachedLightTheme;
+  ThemeData? _cachedDarkTheme;
 
-    ThemeData? _cachedLightTheme;
-    ThemeData? _cachedDarkTheme;
+  MyThemeConfig? _cachedLightConfig;
+  MyThemeConfig? _cachedDarkConfig;
 
-    MyThemeConfig? _cachedLightConfig;
-    MyThemeConfig? _cachedDarkConfig;
+  MyThemeConfig get config => _config;
 
-    MyThemeConfig get config => _config;
+  void setMode(MyThemeModeSetting mode) {
+    final next = _config.copyWith(mode: mode);
 
-    void setMode(MyThemeModeSetting mode) {
-
-        final next = _config.copyWith(mode: mode);
-
-        if (next == _config) {
-            return;
-        }
-
-        _config = next;
-        notifyListeners();
+    if (next == _config) {
+      return;
     }
 
-    void setPalette(MyThemePalette palette) {
+    _config = next;
+    notifyListeners();
+  }
 
-        final next = _config.copyWith(palette: palette);
+  void setPalette(MyThemePalette palette) {
+    final next = _config.copyWith(palette: palette);
 
-        if (next == _config) {
-            return;
-        }
-
-        _config = next;
-        notifyListeners();
+    if (next == _config) {
+      return;
     }
 
-    void setTypography(MyThemeTypography typography) {
+    _config = next;
+    notifyListeners();
+  }
 
-        final next = _config.copyWith(typography: typography);
+  void setTypography(MyThemeTypography typography) {
+    final next = _config.copyWith(typography: typography);
 
-        if (next == _config) {
-            return;
-        }
-
-        _config = next;
-        notifyListeners();
+    if (next == _config) {
+      return;
     }
 
-    void setCustomSeedColor(Color color) {
+    _config = next;
+    notifyListeners();
+  }
 
-        final next = _config.copyWith(
-            palette: MyThemePalette.custom,
-            customSeedColor: color,
-        );
+  void setCustomSeedColor(Color color) {
+    final next = _config.copyWith(
+      palette: MyThemePalette.custom,
+      customSeedColor: color,
+    );
 
-        if (next == _config) {
-            return;
-        }
-
-        _config = next;
-        notifyListeners();
+    if (next == _config) {
+      return;
     }
 
-    ThemeMode get themeMode => _config.themeMode;
+    _config = next;
+    notifyListeners();
+  }
 
-    ThemeData get lightTheme {
+  ThemeMode get themeMode => _config.themeMode;
 
-        if (_cachedLightTheme == null || _cachedLightConfig != _config) {
-
-            _cachedLightTheme = MyAppTheme.build(
-                _config,
-                Brightness.light,
-            );
-            _cachedLightConfig = _config;
-        }
-
-        return _cachedLightTheme!;
+  ThemeData get lightTheme {
+    if (_cachedLightTheme == null || _cachedLightConfig != _config) {
+      _cachedLightTheme = MyAppTheme.build(_config, Brightness.light);
+      _cachedLightConfig = _config;
     }
 
-    ThemeData get darkTheme {
+    return _cachedLightTheme!;
+  }
 
-        if (_cachedDarkTheme == null || _cachedDarkConfig != _config) {
-
-            _cachedDarkTheme = MyAppTheme.build(
-                _config,
-                Brightness.dark,
-            );
-            _cachedDarkConfig = _config;
-        }
-
-        return _cachedDarkTheme!;
+  ThemeData get darkTheme {
+    if (_cachedDarkTheme == null || _cachedDarkConfig != _config) {
+      _cachedDarkTheme = MyAppTheme.build(_config, Brightness.dark);
+      _cachedDarkConfig = _config;
     }
+
+    return _cachedDarkTheme!;
+  }
 }

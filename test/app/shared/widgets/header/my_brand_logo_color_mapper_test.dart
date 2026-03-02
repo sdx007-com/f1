@@ -3,102 +3,99 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('MyBrandLogoColorMapper maps ids according to theme', (
+    tester,
+  ) async {
+    late BuildContext captured;
 
-    testWidgets('MyBrandLogoColorMapper maps ids according to theme', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(
+          useMaterial3: true,
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
+        ),
+        darkTheme: ThemeData(
+          useMaterial3: true,
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: Colors.green,
+            brightness: Brightness.dark,
+          ),
+        ),
+        themeMode: ThemeMode.light,
+        home: Builder(
+          builder: (context) {
+            captured = context;
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
 
-        late BuildContext captured;
+    final mapper = MyBrandLogoColorMapper(captured);
 
-        await tester.pumpWidget(
-            MaterialApp(
-                theme: ThemeData(
-                    useMaterial3: true,
-                    colorScheme: ColorScheme.fromSeed(
-                        seedColor: Colors.green,
-                    ),
-                ),
-                darkTheme: ThemeData(
-                    useMaterial3: true,
-                    colorScheme: ColorScheme.fromSeed(
-                        seedColor: Colors.green,
-                        brightness: Brightness.dark,
-                    ),
-                ),
-                themeMode: ThemeMode.light,
-                home: Builder(
-                    builder: (context) {
-                        captured = context;
-                        return const SizedBox.shrink();
-                    },
-                ),
-            ),
-        );
+    final tree = mapper.substitute(
+      'path_tree',
+      'path',
+      'fill',
+      const Color(0xFF000000),
+    );
 
-        final mapper = MyBrandLogoColorMapper(captured);
+    final e = mapper.substitute(
+      'path_E',
+      'path',
+      'fill',
+      const Color(0xFF000000),
+    );
 
-        final tree = mapper.substitute(
-            'path_tree',
-            'path',
-            'fill',
-            const Color(0xFF000000),
-        );
+    final l = mapper.substitute(
+      'path_L',
+      'path',
+      'fill',
+      const Color(0xFF000000),
+    );
 
-        final e = mapper.substitute(
-            'path_E',
-            'path',
-            'fill',
-            const Color(0xFF000000),
-        );
+    expect(tree, Colors.black);
+    expect(e, Theme.of(captured).colorScheme.secondary);
+    expect(l, Theme.of(captured).colorScheme.primary);
+  });
 
-        final l = mapper.substitute(
-            'path_L',
-            'path',
-            'fill',
-            const Color(0xFF000000),
-        );
+  testWidgets('MyBrandLogoColorMapper sets tree to white in dark mode', (
+    tester,
+  ) async {
+    late BuildContext captured;
 
-        expect(tree, Colors.black);
-        expect(e, Theme.of(captured).colorScheme.secondary);
-        expect(l, Theme.of(captured).colorScheme.primary);
-    });
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(
+          useMaterial3: true,
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
+        ),
+        darkTheme: ThemeData(
+          useMaterial3: true,
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: Colors.green,
+            brightness: Brightness.dark,
+          ),
+        ),
+        themeMode: ThemeMode.dark,
+        home: Builder(
+          builder: (context) {
+            captured = context;
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
 
-    testWidgets('MyBrandLogoColorMapper sets tree to white in dark mode', (tester) async {
+    final mapper = MyBrandLogoColorMapper(captured);
 
-        late BuildContext captured;
+    final tree = mapper.substitute(
+      'path_tree',
+      'path',
+      'fill',
+      const Color(0xFF000000),
+    );
 
-        await tester.pumpWidget(
-            MaterialApp(
-                theme: ThemeData(
-                    useMaterial3: true,
-                    colorScheme: ColorScheme.fromSeed(
-                        seedColor: Colors.green,
-                    ),
-                ),
-                darkTheme: ThemeData(
-                    useMaterial3: true,
-                    colorScheme: ColorScheme.fromSeed(
-                        seedColor: Colors.green,
-                        brightness: Brightness.dark,
-                    ),
-                ),
-                themeMode: ThemeMode.dark,
-                home: Builder(
-                    builder: (context) {
-                        captured = context;
-                        return const SizedBox.shrink();
-                    },
-                ),
-            ),
-        );
-
-        final mapper = MyBrandLogoColorMapper(captured);
-
-        final tree = mapper.substitute(
-            'path_tree',
-            'path',
-            'fill',
-            const Color(0xFF000000),
-        );
-
-        expect(tree, Colors.white);
-    });
+    expect(tree, Colors.white);
+  });
 }

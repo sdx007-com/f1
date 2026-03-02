@@ -5,49 +5,43 @@ import 'app/navigation/my_navigation_controller.dart';
 import 'app/theme/my_theme_controller.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
 
-    WidgetsFlutterBinding.ensureInitialized();
-
-    runApp(const MyAppBootstrap());
+  runApp(const MyAppBootstrap());
 }
 
 class MyAppBootstrap extends StatefulWidget {
+  const MyAppBootstrap({super.key});
 
-    const MyAppBootstrap({super.key});
-
-    @override
-    State<MyAppBootstrap> createState() => _MyAppBootstrapState();
+  @override
+  State<MyAppBootstrap> createState() => _MyAppBootstrapState();
 }
 
 class _MyAppBootstrapState extends State<MyAppBootstrap> {
+  late final MyThemeController _themeController;
+  late final MyNavigationController _navigationController;
 
-    late final MyThemeController _themeController;
-    late final MyNavigationController _navigationController;
+  @override
+  void initState() {
+    super.initState();
 
-    @override
-    void initState() {
+    _themeController = MyThemeController();
+    _navigationController = MyNavigationController();
+  }
 
-        super.initState();
+  @override
+  void dispose() {
+    _themeController.dispose();
+    _navigationController.dispose();
 
-        _themeController = MyThemeController();
-        _navigationController = MyNavigationController();
-    }
+    super.dispose();
+  }
 
-    @override
-    void dispose() {
-
-        _themeController.dispose();
-        _navigationController.dispose();
-
-        super.dispose();
-    }
-
-    @override
-    Widget build(BuildContext context) {
-
-        return MyApp(
-            themeController: _themeController,
-            navigationController: _navigationController,
-        );
-    }
+  @override
+  Widget build(BuildContext context) {
+    return MyApp(
+      themeController: _themeController,
+      navigationController: _navigationController,
+    );
+  }
 }

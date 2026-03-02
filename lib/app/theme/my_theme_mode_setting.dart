@@ -1,8 +1,1 @@
-enum MyThemeModeSetting {
-
-    system,
-
-    light,
-
-    dark,
-}
+enum MyThemeModeSetting { system, light, dark }

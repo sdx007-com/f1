@@ -1,57 +1,35 @@
 import 'package:flutter/material.dart';
 
-enum MyThemeTypography {
-
-    defaultMaterial,
-
-    frenchTouch,
-}
+enum MyThemeTypography { defaultMaterial, frenchTouch }
 
 extension MyThemeTypographyExtension on MyThemeTypography {
+  TextTheme build(TextTheme base) {
+    switch (this) {
+      case MyThemeTypography.defaultMaterial:
+        return base;
 
-    TextTheme build(
-        TextTheme base,
-    ) {
+      case MyThemeTypography.frenchTouch:
+        return base.copyWith(
+          displayLarge: base.displayLarge?.copyWith(
+            fontFamily: 'Spectral',
+            fontWeight: FontWeight.w600,
+          ),
 
-        switch (this) {
+          displayMedium: base.displayMedium?.copyWith(fontFamily: 'Spectral'),
 
-            case MyThemeTypography.defaultMaterial:
-                return base;
+          headlineLarge: base.headlineLarge?.copyWith(
+            fontFamily: 'Marianne',
+            fontWeight: FontWeight.w600,
+          ),
 
-            case MyThemeTypography.frenchTouch:
+          headlineMedium: base.headlineMedium?.copyWith(fontFamily: 'Marianne'),
 
-                return base.copyWith(
+          bodyLarge: base.bodyLarge?.copyWith(fontFamily: 'SourceSansPro'),
 
-                    displayLarge: base.displayLarge?.copyWith(
-                        fontFamily: 'Spectral',
-                        fontWeight: FontWeight.w600,
-                    ),
+          bodyMedium: base.bodyMedium?.copyWith(fontFamily: 'SourceSansPro'),
 
-                    displayMedium: base.displayMedium?.copyWith(
-                        fontFamily: 'Spectral',
-                    ),
-
-                    headlineLarge: base.headlineLarge?.copyWith(
-                        fontFamily: 'Marianne',
-                        fontWeight: FontWeight.w600,
-                    ),
-
-                    headlineMedium: base.headlineMedium?.copyWith(
-                        fontFamily: 'Marianne',
-                    ),
-
-                    bodyLarge: base.bodyLarge?.copyWith(
-                        fontFamily: 'SourceSansPro',
-                    ),
-
-                    bodyMedium: base.bodyMedium?.copyWith(
-                        fontFamily: 'SourceSansPro',
-                    ),
-
-                    labelLarge: base.labelLarge?.copyWith(
-                        fontFamily: 'SourceSansPro',
-                    ),
-                );
-        }
+          labelLarge: base.labelLarge?.copyWith(fontFamily: 'SourceSansPro'),
+        );
     }
+  }
 }

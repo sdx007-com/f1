@@ -4,16 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('FrenchTouch typography applies fonts', () {
+    final base = Typography.material2021().black;
 
-    test('FrenchTouch typography applies fonts', () {
+    final textTheme = MyTextThemeBuilder.build(
+      MyThemeTypography.frenchTouch,
+      base,
+    );
 
-        final base = Typography.material2021().black;
-
-        final textTheme = MyTextThemeBuilder.build(
-            MyThemeTypography.frenchTouch,
-            base,
-        );
-
-        expect(textTheme.bodyMedium?.fontFamily, 'SourceSansPro');
-    });
+    expect(textTheme.bodyMedium?.fontFamily, 'SourceSansPro');
+  });
 }

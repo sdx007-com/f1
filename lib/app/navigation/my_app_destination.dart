@@ -1,58 +1,44 @@
 import 'package:flutter/material.dart';
 
-enum MyAppDestination {
-
-    home,
-
-    page1,
-
-    page2,
-}
+enum MyAppDestination { home, page1, page2 }
 
 extension MyAppDestinationUi on MyAppDestination {
+  String get label {
+    switch (this) {
+      case MyAppDestination.home:
+        return 'Home';
 
-    String get label {
+      case MyAppDestination.page1:
+        return 'Page 1';
 
-        switch (this) {
-
-            case MyAppDestination.home:
-                return 'Home';
-
-            case MyAppDestination.page1:
-                return 'Page 1';
-
-            case MyAppDestination.page2:
-                return 'Page 2';
-        }
+      case MyAppDestination.page2:
+        return 'Page 2';
     }
+  }
 
-    IconData get iconOutlined {
+  IconData get iconOutlined {
+    switch (this) {
+      case MyAppDestination.home:
+        return Icons.home_outlined;
 
-        switch (this) {
+      case MyAppDestination.page1:
+        return Icons.looks_one_outlined;
 
-            case MyAppDestination.home:
-                return Icons.home_outlined;
-
-            case MyAppDestination.page1:
-                return Icons.looks_one_outlined;
-
-            case MyAppDestination.page2:
-                return Icons.looks_two_outlined;
-        }
+      case MyAppDestination.page2:
+        return Icons.looks_two_outlined;
     }
+  }
 
-    IconData get iconFilled {
+  IconData get iconFilled {
+    switch (this) {
+      case MyAppDestination.home:
+        return Icons.home;
 
-        switch (this) {
+      case MyAppDestination.page1:
+        return Icons.looks_one;
 
-            case MyAppDestination.home:
-                return Icons.home;
-
-            case MyAppDestination.page1:
-                return Icons.looks_one;
-
-            case MyAppDestination.page2:
-                return Icons.looks_two;
-        }
+      case MyAppDestination.page2:
+        return Icons.looks_two;
     }
+  }
 }

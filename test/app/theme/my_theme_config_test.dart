@@ -6,66 +6,56 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  group('MyThemeConfig', () {
+    test('default configuration', () {
+      const config = MyThemeConfig();
 
-    group('MyThemeConfig', () {
-
-        test('default configuration', () {
-
-            const config = MyThemeConfig();
-
-            expect(config.mode, MyThemeModeSetting.system);
-            expect(config.palette, MyThemePalette.material);
-            expect(config.typography, MyThemeTypography.defaultMaterial);
-            expect(config.themeMode, ThemeMode.system);
-        });
-
-        test('copyWith changes palette', () {
-
-            const config = MyThemeConfig();
-
-            final updated = config.copyWith(
-                palette: MyThemePalette.orange,
-            );
-
-            expect(updated.palette, MyThemePalette.orange);
-            expect(config.palette, MyThemePalette.material);
-        });
-
-        test('themeMode conversion', () {
-
-            const config = MyThemeConfig(
-                mode: MyThemeModeSetting.dark,
-            );
-
-            expect(config.themeMode, ThemeMode.dark);
-        });
-
-        test('value equality compares fields', () {
-
-            const a = MyThemeConfig(
-                mode: MyThemeModeSetting.light,
-                palette: MyThemePalette.lime,
-                typography: MyThemeTypography.frenchTouch,
-                customSeedColor: Color(0xFF123456),
-            );
-
-            const b = MyThemeConfig(
-                mode: MyThemeModeSetting.light,
-                palette: MyThemePalette.lime,
-                typography: MyThemeTypography.frenchTouch,
-                customSeedColor: Color(0xFF123456),
-            );
-
-            const c = MyThemeConfig(
-                mode: MyThemeModeSetting.dark,
-                palette: MyThemePalette.lime,
-                typography: MyThemeTypography.frenchTouch,
-                customSeedColor: Color(0xFF123456),
-            );
-
-            expect(a, b);
-            expect(a.hashCode, b.hashCode);
-            expect(a == c, false);
-        });
+      expect(config.mode, MyThemeModeSetting.system);
+      expect(config.palette, MyThemePalette.material);
+      expect(config.typography, MyThemeTypography.defaultMaterial);
+      expect(config.themeMode, ThemeMode.system);
     });
+
+    test('copyWith changes palette', () {
+      const config = MyThemeConfig();
+
+      final updated = config.copyWith(palette: MyThemePalette.orange);
+
+      expect(updated.palette, MyThemePalette.orange);
+      expect(config.palette, MyThemePalette.material);
+    });
+
+    test('themeMode conversion', () {
+      const config = MyThemeConfig(mode: MyThemeModeSetting.dark);
+
+      expect(config.themeMode, ThemeMode.dark);
+    });
+
+    test('value equality compares fields', () {
+      const a = MyThemeConfig(
+        mode: MyThemeModeSetting.light,
+        palette: MyThemePalette.lime,
+        typography: MyThemeTypography.frenchTouch,
+        customSeedColor: Color(0xFF123456),
+      );
+
+      const b = MyThemeConfig(
+        mode: MyThemeModeSetting.light,
+        palette: MyThemePalette.lime,
+        typography: MyThemeTypography.frenchTouch,
+        customSeedColor: Color(0xFF123456),
+      );
+
+      const c = MyThemeConfig(
+        mode: MyThemeModeSetting.dark,
+        palette: MyThemePalette.lime,
+        typography: MyThemeTypography.frenchTouch,
+        customSeedColor: Color(0xFF123456),
+      );
+
+      expect(a, b);
+      expect(a.hashCode, b.hashCode);
+      expect(a == c, false);
+    });
+  });
 }
