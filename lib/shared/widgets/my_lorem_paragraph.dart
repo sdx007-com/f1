@@ -14,12 +14,13 @@ Morbi at est posuere, lacinia odio id, malesuada urna. Mauris ac condimentum tur
     @override
     Widget build(BuildContext context) {
 
-        return const Padding(
+        return Padding(
 
             padding: EdgeInsets.all(16),
 
             child: Text(
                 lorem,
+                style: Theme.of(context).textTheme.bodyLarge
             ),
         );
     }
