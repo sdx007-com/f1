@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 
+import 'my_theme_config.dart';
 import 'my_theme_palette.dart';
 
 class MyColorSchemeBuilder {
 
     static ColorScheme build(
-
-        MyThemePalette palette,
-
+        MyThemeConfig config,
         Brightness brightness,
     ) {
 
-        return palette.buildScheme(
+        return config.palette.buildScheme(
             brightness,
+            customSeedColor: config.customSeedColor,
         );
     }
 }

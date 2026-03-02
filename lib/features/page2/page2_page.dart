@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../shared/widgets/my_lorem_paragraph.dart';
+import 'my_graphic_charter_preview.dart';
 
 class Page2Page extends StatelessWidget {
 
@@ -9,8 +9,24 @@ class Page2Page extends StatelessWidget {
     @override
     Widget build(BuildContext context) {
 
-        return const Center(
-            child: MyLoremParagraph(),
+        return Column(
+            children: [
+
+                Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                            'Charte graphique',
+                            style: Theme.of(context).textTheme.headlineMedium,
+                        ),
+                    ),
+                ),
+
+                const Expanded(
+                    child: MyGraphicCharterPreview(),
+                ),
+            ],
         );
     }
 }

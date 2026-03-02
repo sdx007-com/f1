@@ -5,36 +5,56 @@ import 'package:easy_life/app/layout/my_adaptive_scaffold.dart';
 
 void main() {
 
-    testWidgets('navigation changes page', (tester) async {
-
-        int index = 0;
+    testWidgets('navigation changes selected index (bottom navigation)', (tester) async {
 
         await tester.pumpWidget(
-
-            MaterialApp(
-
-                home: MyAdaptiveScaffold(
-
-                    header: AppBar(),
-
-                    index: index,
-
-                    pages: const [
-
-                        Text('home'),
-
-                        Text('page1'),
-
-                        Text('page2'),
-                    ],
-
-                    onNavigation: (i) {
-                        index = i;
-                    },
-                ),
+            const MaterialApp(
+                home: _Host(),
             ),
         );
 
         expect(find.text('home'), findsOneWidget);
+
+        await tester.tap(find.text('Page 1'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('page1'), findsOneWidget);
+
+        await tester.tap(find.text('Page 2'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('page2'), findsOneWidget);
     });
+}
+
+class _Host extends StatefulWidget {
+
+    const _Host();
+
+    @override
+    State<_Host> createState() => _HostState();
+}
+
+class _HostState extends State<_Host> {
+
+    int index = 0;
+
+    @override
+    Widget build(BuildContext context) {
+
+        return MyAdaptiveScaffold(
+            header: AppBar(),
+            index: index,
+            pages: const [
+                Center(child: Text('home')),
+                Center(child: Text('page1')),
+                Center(child: Text('page2')),
+            ],
+            onNavigation: (i) {
+                setState(() {
+                    index = i;
+                });
+            },
+        );
+    }
 }

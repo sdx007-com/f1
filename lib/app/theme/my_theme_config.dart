@@ -7,18 +7,16 @@ import 'my_theme_typography.dart';
 class MyThemeConfig {
 
     final MyThemeModeSetting mode;
-
     final MyThemePalette palette;
-
     final MyThemeTypography typography;
+    final Color customSeedColor;
 
     const MyThemeConfig({
 
         this.mode = MyThemeModeSetting.system,
-
         this.palette = MyThemePalette.material,
-
         this.typography = MyThemeTypography.defaultMaterial,
+        this.customSeedColor = Colors.blue,
     });
 
     ThemeMode get themeMode {
@@ -39,19 +37,16 @@ class MyThemeConfig {
     MyThemeConfig copyWith({
 
         MyThemeModeSetting? mode,
-
         MyThemePalette? palette,
-
         MyThemeTypography? typography,
+        Color? customSeedColor,
     }) {
 
         return MyThemeConfig(
-
             mode: mode ?? this.mode,
-
             palette: palette ?? this.palette,
-
             typography: typography ?? this.typography,
+            customSeedColor: customSeedColor ?? this.customSeedColor,
         );
     }
 }

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/theme/my_theme_controller.dart';
-import 'my_theme_menu_button.dart';
+import 'my_account_menu_button.dart';
 import 'my_brand_logo.dart';
+import 'my_theme_mode_switch.dart';
 
 class MyAppHeader extends StatelessWidget implements PreferredSizeWidget {
 
@@ -11,7 +12,6 @@ class MyAppHeader extends StatelessWidget implements PreferredSizeWidget {
     const MyAppHeader({
 
         super.key,
-
         required this.themeController,
     });
 
@@ -19,30 +19,20 @@ class MyAppHeader extends StatelessWidget implements PreferredSizeWidget {
     Widget build(BuildContext context) {
 
         return AppBar(
-
             title: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                      // Le logo
-                      MyBrandLogo(
-                          size: 40, // ajuster la taille selon ton besoin
-                      ),
-                      const SizedBox(width: 12), // espace entre logo et texte
-                      const Text(
-                          'Easy Life',
-                          /*style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 20,
-                          ),*/
-                    ),
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                    const MyBrandLogo(size: 40),
+                    const SizedBox(width: 12),
+                    const Text('Easy Life'),
                 ],
             ),
-
             actions: [
-
-                MyThemeMenuButton(
-                    controller: themeController,
+                Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: MyThemeModeSwitch(controller: themeController),
                 ),
+                const MyAccountMenuButton(),
             ],
         );
     }

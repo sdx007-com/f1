@@ -9,8 +9,18 @@ class Page1Page extends StatelessWidget {
     @override
     Widget build(BuildContext context) {
 
-        return const Center(
-            child: MyLoremParagraph(),
+        return ListView(
+            padding: const EdgeInsets.only(bottom: 24),
+            children: [
+                Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                        'Page 1',
+                        style: Theme.of(context).textTheme.headlineMedium,
+                    ),
+                ),
+                const MyLoremParagraph(),
+            ],
         );
     }
 }

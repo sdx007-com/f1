@@ -11,15 +11,22 @@ class HomePage extends StatelessWidget {
     Widget build(BuildContext context) {
 
         return ListView(
-
-            children: const [
-
-                MyHeroSection(
+            padding: const EdgeInsets.only(bottom: 24),
+            children: [
+                const MyHeroSection(
                     title: 'Welcome',
                     subtitle: 'Adaptive Flutter Application',
                 ),
 
-                MyLoremParagraph(),
+                Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Text(
+                        'Accueil',
+                        style: Theme.of(context).textTheme.headlineMedium,
+                    ),
+                ),
+
+                const MyLoremParagraph(),
             ],
         );
     }

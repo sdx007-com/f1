@@ -15,21 +15,27 @@ class MyThemeController extends ChangeNotifier {
     void setMode(MyThemeModeSetting mode) {
 
         _config = _config.copyWith(mode: mode);
-
         notifyListeners();
     }
 
     void setPalette(MyThemePalette palette) {
 
         _config = _config.copyWith(palette: palette);
-
         notifyListeners();
     }
 
     void setTypography(MyThemeTypography typography) {
 
         _config = _config.copyWith(typography: typography);
+        notifyListeners();
+    }
 
+    void setCustomSeedColor(Color color) {
+
+        _config = _config.copyWith(
+            palette: MyThemePalette.custom,
+            customSeedColor: color,
+        );
         notifyListeners();
     }
 

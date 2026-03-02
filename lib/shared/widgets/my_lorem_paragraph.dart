@@ -15,12 +15,10 @@ Morbi at est posuere, lacinia odio id, malesuada urna. Mauris ac condimentum tur
     Widget build(BuildContext context) {
 
         return Padding(
-
-            padding: EdgeInsets.all(16),
-
+            padding: const EdgeInsets.all(16),
             child: Text(
                 lorem,
-                style: Theme.of(context).textTheme.bodyLarge
+                style: Theme.of(context).textTheme.bodyLarge,
             ),
         );
     }
