@@ -5,19 +5,15 @@ import 'my_window_size_class.dart';
 
 class MyAdaptiveScaffold extends StatelessWidget {
 
+    const MyAdaptiveScaffold({
+
+        required this.header, required this.pages, required this.index, required this.onNavigation, super.key,
+    });
+
     final PreferredSizeWidget header;
     final List<Widget> pages;
     final int index;
     final ValueChanged<int> onNavigation;
-
-    const MyAdaptiveScaffold({
-
-        super.key,
-        required this.header,
-        required this.pages,
-        required this.index,
-        required this.onNavigation,
-    });
 
     @override
     Widget build(BuildContext context) {

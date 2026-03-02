@@ -3,9 +3,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class MyBrandLogoColorMapper extends ColorMapper {
 
-    final BuildContext context;
-
     const MyBrandLogoColorMapper(this.context);
+
+    final BuildContext context;
 
     @override
     Color substitute(

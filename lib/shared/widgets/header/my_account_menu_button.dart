@@ -15,7 +15,6 @@ class MyAccountMenuButton extends StatelessWidget {
 
                     case 'theme_settings':
                         Navigator.of(context).pushNamed('/theme-settings');
-                        break;
                 }
             },
             itemBuilder: (_) => const [

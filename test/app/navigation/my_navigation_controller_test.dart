@@ -1,7 +1,6 @@
-import 'package:flutter_test/flutter_test.dart';
-
-import 'package:easy_life/app/navigation/my_navigation_controller.dart';
 import 'package:easy_life/app/navigation/my_app_destination.dart';
+import 'package:easy_life/app/navigation/my_navigation_controller.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
 

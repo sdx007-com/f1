@@ -5,12 +5,11 @@ import '../../../app/theme/my_theme_mode_setting.dart';
 
 class MyThemeModeSwitch extends StatelessWidget {
 
-    final MyThemeController controller;
-
     const MyThemeModeSwitch({
-        super.key,
-        required this.controller,
+        required this.controller, super.key,
     });
+
+    final MyThemeController controller;
 
     @override
     Widget build(BuildContext context) {

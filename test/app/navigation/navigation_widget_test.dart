@@ -1,7 +1,6 @@
+import 'package:easy_life/app/layout/my_adaptive_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:easy_life/app/layout/my_adaptive_scaffold.dart';
 
 void main() {
 

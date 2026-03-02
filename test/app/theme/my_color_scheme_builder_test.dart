@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-
 import 'package:easy_life/app/theme/my_color_scheme_builder.dart';
 import 'package:easy_life/app/theme/my_theme_config.dart';
 import 'package:easy_life/app/theme/my_theme_palette.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
 
@@ -12,7 +11,7 @@ void main() {
         test('material palette generates scheme', () {
 
             const config = MyThemeConfig(
-                palette: MyThemePalette.material,
+                
             );
 
             final scheme = MyColorSchemeBuilder.build(
@@ -53,7 +52,6 @@ void main() {
 
             final expected = ColorScheme.fromSeed(
                 seedColor: customSeed,
-                brightness: Brightness.light,
             );
 
             expect(scheme.brightness, Brightness.light);

@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-
 import 'package:easy_life/app/theme/my_theme_config.dart';
 import 'package:easy_life/app/theme/my_theme_mode_setting.dart';
 import 'package:easy_life/app/theme/my_theme_palette.dart';
 import 'package:easy_life/app/theme/my_theme_typography.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
 
@@ -43,25 +42,25 @@ void main() {
 
         test('value equality compares fields', () {
 
-            final a = MyThemeConfig(
+            const a = MyThemeConfig(
                 mode: MyThemeModeSetting.light,
                 palette: MyThemePalette.lime,
                 typography: MyThemeTypography.frenchTouch,
-                customSeedColor: const Color(0xFF123456),
+                customSeedColor: Color(0xFF123456),
             );
 
-            final b = MyThemeConfig(
+            const b = MyThemeConfig(
                 mode: MyThemeModeSetting.light,
                 palette: MyThemePalette.lime,
                 typography: MyThemeTypography.frenchTouch,
-                customSeedColor: const Color(0xFF123456),
+                customSeedColor: Color(0xFF123456),
             );
 
-            final c = MyThemeConfig(
+            const c = MyThemeConfig(
                 mode: MyThemeModeSetting.dark,
                 palette: MyThemePalette.lime,
                 typography: MyThemeTypography.frenchTouch,
-                customSeedColor: const Color(0xFF123456),
+                customSeedColor: Color(0xFF123456),
             );
 
             expect(a, b);

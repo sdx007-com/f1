@@ -8,12 +8,11 @@ import '../../app/theme/my_theme_typography.dart';
 
 class ThemeSettingsPage extends StatefulWidget {
 
-    final MyThemeController themeController;
-
     const ThemeSettingsPage({
-        super.key,
-        required this.themeController,
+        required this.themeController, super.key,
     });
+
+    final MyThemeController themeController;
 
     @override
     State<ThemeSettingsPage> createState() => _ThemeSettingsPageState();
@@ -35,7 +34,6 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
                 ColorPickerType.accent: true,
                 ColorPickerType.wheel: true,
             },
-            enableShadesSelection: true,
             heading: const Text('Choisir une couleur'),
             subheading: const Text('Palette'),
             wheelSubheading: const Text('Roue'),

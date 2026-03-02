@@ -5,12 +5,12 @@ import 'my_brand_logo_color_mapper.dart';
 
 class MyBrandLogo extends StatelessWidget {
 
-    final double size;
-
     const MyBrandLogo({
         super.key,
         this.size = 120,
     });
+
+    final double size;
 
     @override
     Widget build(BuildContext context) {
@@ -20,7 +20,6 @@ class MyBrandLogo extends StatelessWidget {
             height: size,
             child: SvgPicture.asset(
                 'assets/icons/MyBrandLogo.svg',
-                fit: BoxFit.contain,
                 colorMapper: MyBrandLogoColorMapper(context),
             ),
         );

@@ -1,7 +1,6 @@
+import 'package:easy_life/shared/widgets/header/my_brand_logo_color_mapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:easy_life/shared/widgets/header/my_brand_logo_color_mapper.dart';
 
 void main() {
 
@@ -15,7 +14,6 @@ void main() {
                     useMaterial3: true,
                     colorScheme: ColorScheme.fromSeed(
                         seedColor: Colors.green,
-                        brightness: Brightness.light,
                     ),
                 ),
                 darkTheme: ThemeData(
@@ -73,7 +71,6 @@ void main() {
                     useMaterial3: true,
                     colorScheme: ColorScheme.fromSeed(
                         seedColor: Colors.green,
-                        brightness: Brightness.light,
                     ),
                 ),
                 darkTheme: ThemeData(

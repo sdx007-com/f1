@@ -11,15 +11,13 @@ import 'theme/my_theme_controller.dart';
 
 class MyApp extends StatelessWidget {
 
-    final MyThemeController themeController;
-    final MyNavigationController navigationController;
-
     const MyApp({
 
-        super.key,
-        required this.themeController,
-        required this.navigationController,
+        required this.themeController, required this.navigationController, super.key,
     });
+
+    final MyThemeController themeController;
+    final MyNavigationController navigationController;
 
     static const List<Widget> _pages = [
         HomePage(),
@@ -32,7 +30,7 @@ class MyApp extends StatelessWidget {
 
         return AnimatedBuilder(
             animation: themeController,
-            builder: (_, __) {
+            builder: (_, _) {
 
                 return MaterialApp(
                     debugShowCheckedModeBanner: false,
@@ -46,7 +44,7 @@ class MyApp extends StatelessWidget {
                     },
                     home: AnimatedBuilder(
                         animation: navigationController,
-                        builder: (_, __) {
+                        builder: (_, _) {
 
                             return MyAdaptiveScaffold(
                                 header: MyAppHeader(

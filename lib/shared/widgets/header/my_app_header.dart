@@ -7,24 +7,22 @@ import 'my_theme_mode_switch.dart';
 
 class MyAppHeader extends StatelessWidget implements PreferredSizeWidget {
 
-    final MyThemeController themeController;
-
     const MyAppHeader({
 
-        super.key,
-        required this.themeController,
+        required this.themeController, super.key,
     });
+
+    final MyThemeController themeController;
 
     @override
     Widget build(BuildContext context) {
 
         return AppBar(
-            title: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
+            title: const Row(
                 children: [
-                    const MyBrandLogo(size: 40),
-                    const SizedBox(width: 12),
-                    const Text('Easy Life'),
+                    MyBrandLogo(size: 40),
+                    SizedBox(width: 12),
+                    Text('Easy Life'),
                 ],
             ),
             actions: [

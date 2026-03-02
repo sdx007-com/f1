@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-
 import 'package:easy_life/app/theme/my_theme_controller.dart';
 import 'package:easy_life/app/theme/my_theme_mode_setting.dart';
 import 'package:easy_life/app/theme/my_theme_palette.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
 

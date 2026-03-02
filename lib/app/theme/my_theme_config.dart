@@ -7,11 +7,6 @@ import 'my_theme_typography.dart';
 @immutable
 class MyThemeConfig {
 
-    final MyThemeModeSetting mode;
-    final MyThemePalette palette;
-    final MyThemeTypography typography;
-    final Color customSeedColor;
-
     const MyThemeConfig({
 
         this.mode = MyThemeModeSetting.system,
@@ -19,6 +14,11 @@ class MyThemeConfig {
         this.typography = MyThemeTypography.defaultMaterial,
         this.customSeedColor = Colors.blue,
     });
+
+    final MyThemeModeSetting mode;
+    final MyThemePalette palette;
+    final MyThemeTypography typography;
+    final Color customSeedColor;
 
     ThemeMode get themeMode {
 
