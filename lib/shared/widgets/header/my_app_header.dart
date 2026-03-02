@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../app/theme/my_theme_controller.dart';
 import 'my_theme_menu_button.dart';
+import 'my_brand_logo.dart';
 
 class MyAppHeader extends StatelessWidget implements PreferredSizeWidget {
 
@@ -19,7 +20,23 @@ class MyAppHeader extends StatelessWidget implements PreferredSizeWidget {
 
         return AppBar(
 
-            title: const Text('Easy Life'),
+            title: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                      // Le logo
+                      MyBrandLogo(
+                          size: 40, // ajuster la taille selon ton besoin
+                      ),
+                      const SizedBox(width: 12), // espace entre logo et texte
+                      const Text(
+                          'Easy Life',
+                          /*style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 20,
+                          ),*/
+                    ),
+                ],
+            ),
 
             actions: [
 
