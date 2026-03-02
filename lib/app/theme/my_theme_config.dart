@@ -4,6 +4,7 @@ import 'my_theme_mode_setting.dart';
 import 'my_theme_palette.dart';
 import 'my_theme_typography.dart';
 
+@immutable
 class MyThemeConfig {
 
     final MyThemeModeSetting mode;
@@ -49,4 +50,23 @@ class MyThemeConfig {
             customSeedColor: customSeedColor ?? this.customSeedColor,
         );
     }
+
+    @override
+    bool operator ==(Object other) {
+
+        return identical(this, other)
+            || other is MyThemeConfig
+                && other.mode == mode
+                && other.palette == palette
+                && other.typography == typography
+                && other.customSeedColor.value == customSeedColor.value;
+    }
+
+    @override
+    int get hashCode => Object.hash(
+        mode,
+        palette,
+        typography,
+        customSeedColor.value,
+    );
 }

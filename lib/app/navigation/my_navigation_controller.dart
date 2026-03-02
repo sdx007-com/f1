@@ -8,9 +8,13 @@ class MyNavigationController extends ChangeNotifier {
 
     MyAppDestination get destination => _destination;
 
-    int get index => MyAppDestination.values.indexOf(_destination);
+    int get index => _destination.index;
 
     void setDestination(MyAppDestination destination) {
+
+        if (_destination == destination) {
+            return;
+        }
 
         _destination = destination;
 
@@ -19,7 +23,13 @@ class MyNavigationController extends ChangeNotifier {
 
     void setIndex(int index) {
 
-        _destination = MyAppDestination.values[index];
+        final next = MyAppDestination.values[index];
+
+        if (_destination == next) {
+            return;
+        }
+
+        _destination = next;
 
         notifyListeners();
     }

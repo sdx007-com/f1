@@ -12,5 +12,34 @@ void main() {
         nav.setIndex(2);
 
         expect(nav.destination, MyAppDestination.page2);
+        expect(nav.index, 2);
+    });
+
+    test('setDestination does not notify when unchanged', () {
+
+        final nav = MyNavigationController();
+        int notifyCount = 0;
+
+        nav.addListener(() {
+            notifyCount += 1;
+        });
+
+        nav.setDestination(MyAppDestination.home);
+
+        expect(notifyCount, 0);
+    });
+
+    test('setIndex does not notify when unchanged', () {
+
+        final nav = MyNavigationController();
+        int notifyCount = 0;
+
+        nav.addListener(() {
+            notifyCount += 1;
+        });
+
+        nav.setIndex(0);
+
+        expect(notifyCount, 0);
     });
 }

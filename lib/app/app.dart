@@ -21,21 +21,18 @@ class MyApp extends StatelessWidget {
         required this.navigationController,
     });
 
+    static const List<Widget> _pages = [
+        HomePage(),
+        Page1Page(),
+        Page2Page(),
+    ];
+
     @override
     Widget build(BuildContext context) {
 
         return AnimatedBuilder(
-            animation: Listenable.merge([
-                themeController,
-                navigationController,
-            ]),
-            builder: (_, _) {
-
-                final pages = const [
-                    HomePage(),
-                    Page1Page(),
-                    Page2Page(),
-                ];
+            animation: themeController,
+            builder: (_, __) {
 
                 return MaterialApp(
                     debugShowCheckedModeBanner: false,
@@ -47,13 +44,19 @@ class MyApp extends StatelessWidget {
                             themeController: themeController,
                         ),
                     },
-                    home: MyAdaptiveScaffold(
-                        header: MyAppHeader(
-                            themeController: themeController,
-                        ),
-                        pages: pages,
-                        index: navigationController.index,
-                        onNavigation: navigationController.setIndex,
+                    home: AnimatedBuilder(
+                        animation: navigationController,
+                        builder: (_, __) {
+
+                            return MyAdaptiveScaffold(
+                                header: MyAppHeader(
+                                    themeController: themeController,
+                                ),
+                                pages: _pages,
+                                index: navigationController.index,
+                                onNavigation: navigationController.setIndex,
+                            );
+                        },
                     ),
                 );
             },

@@ -10,32 +10,62 @@ class MyThemeController extends ChangeNotifier {
 
     MyThemeConfig _config = const MyThemeConfig();
 
+    ThemeData? _cachedLightTheme;
+    ThemeData? _cachedDarkTheme;
+
+    MyThemeConfig? _cachedLightConfig;
+    MyThemeConfig? _cachedDarkConfig;
+
     MyThemeConfig get config => _config;
 
     void setMode(MyThemeModeSetting mode) {
 
-        _config = _config.copyWith(mode: mode);
+        final next = _config.copyWith(mode: mode);
+
+        if (next == _config) {
+            return;
+        }
+
+        _config = next;
         notifyListeners();
     }
 
     void setPalette(MyThemePalette palette) {
 
-        _config = _config.copyWith(palette: palette);
+        final next = _config.copyWith(palette: palette);
+
+        if (next == _config) {
+            return;
+        }
+
+        _config = next;
         notifyListeners();
     }
 
     void setTypography(MyThemeTypography typography) {
 
-        _config = _config.copyWith(typography: typography);
+        final next = _config.copyWith(typography: typography);
+
+        if (next == _config) {
+            return;
+        }
+
+        _config = next;
         notifyListeners();
     }
 
     void setCustomSeedColor(Color color) {
 
-        _config = _config.copyWith(
+        final next = _config.copyWith(
             palette: MyThemePalette.custom,
             customSeedColor: color,
         );
+
+        if (next == _config) {
+            return;
+        }
+
+        _config = next;
         notifyListeners();
     }
 
@@ -43,17 +73,29 @@ class MyThemeController extends ChangeNotifier {
 
     ThemeData get lightTheme {
 
-        return MyAppTheme.build(
-            _config,
-            Brightness.light,
-        );
+        if (_cachedLightTheme == null || _cachedLightConfig != _config) {
+
+            _cachedLightTheme = MyAppTheme.build(
+                _config,
+                Brightness.light,
+            );
+            _cachedLightConfig = _config;
+        }
+
+        return _cachedLightTheme!;
     }
 
     ThemeData get darkTheme {
 
-        return MyAppTheme.build(
-            _config,
-            Brightness.dark,
-        );
+        if (_cachedDarkTheme == null || _cachedDarkConfig != _config) {
+
+            _cachedDarkTheme = MyAppTheme.build(
+                _config,
+                Brightness.dark,
+            );
+            _cachedDarkConfig = _config;
+        }
+
+        return _cachedDarkTheme!;
     }
 }

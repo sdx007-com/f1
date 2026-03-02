@@ -47,43 +47,25 @@ class MyAdaptiveScaffold extends StatelessWidget {
 
     List<NavigationDestination> _destinations() {
 
-        return const [
-            NavigationDestination(
-                icon: Icon(Icons.home_outlined),
-                selectedIcon: Icon(Icons.home),
-                label: 'Home',
-            ),
-            NavigationDestination(
-                icon: Icon(Icons.looks_one_outlined),
-                selectedIcon: Icon(Icons.looks_one),
-                label: 'Page 1',
-            ),
-            NavigationDestination(
-                icon: Icon(Icons.looks_two_outlined),
-                selectedIcon: Icon(Icons.looks_two),
-                label: 'Page 2',
-            ),
+        return [
+            for (final destination in MyAppDestination.values)
+                NavigationDestination(
+                    icon: Icon(destination.iconOutlined),
+                    selectedIcon: Icon(destination.iconFilled),
+                    label: destination.label,
+                ),
         ];
     }
 
     List<NavigationRailDestination> _railDestinations() {
 
-        return const [
-            NavigationRailDestination(
-                icon: Icon(Icons.home_outlined),
-                selectedIcon: Icon(Icons.home),
-                label: Text('Home'),
-            ),
-            NavigationRailDestination(
-                icon: Icon(Icons.looks_one_outlined),
-                selectedIcon: Icon(Icons.looks_one),
-                label: Text('Page 1'),
-            ),
-            NavigationRailDestination(
-                icon: Icon(Icons.looks_two_outlined),
-                selectedIcon: Icon(Icons.looks_two),
-                label: Text('Page 2'),
-            ),
+        return [
+            for (final destination in MyAppDestination.values)
+                NavigationRailDestination(
+                    icon: Icon(destination.iconOutlined),
+                    selectedIcon: Icon(destination.iconFilled),
+                    label: Text(destination.label),
+                ),
         ];
     }
 
@@ -103,12 +85,12 @@ class MyAdaptiveScaffold extends StatelessWidget {
 
                             for (final destination in MyAppDestination.values)
                                 ListTile(
-                                    selected: MyAppDestination.values.indexOf(destination) == index,
-                                    leading: _iconForDestination(destination),
-                                    title: Text(_labelForDestination(destination)),
+                                    selected: destination.index == index,
+                                    leading: Icon(destination.iconOutlined),
+                                    title: Text(destination.label),
                                     onTap: () {
                                         Navigator.of(context).pop();
-                                        onNavigation(MyAppDestination.values.indexOf(destination));
+                                        onNavigation(destination.index);
                                     },
                                 ),
                         ],
@@ -159,35 +141,5 @@ class MyAdaptiveScaffold extends StatelessWidget {
                 ],
             ),
         );
-    }
-
-    Widget _iconForDestination(MyAppDestination destination) {
-
-        switch (destination) {
-
-            case MyAppDestination.home:
-                return const Icon(Icons.home_outlined);
-
-            case MyAppDestination.page1:
-                return const Icon(Icons.looks_one_outlined);
-
-            case MyAppDestination.page2:
-                return const Icon(Icons.looks_two_outlined);
-        }
-    }
-
-    String _labelForDestination(MyAppDestination destination) {
-
-        switch (destination) {
-
-            case MyAppDestination.home:
-                return 'Home';
-
-            case MyAppDestination.page1:
-                return 'Page 1';
-
-            case MyAppDestination.page2:
-                return 'Page 2';
-        }
     }
 }
