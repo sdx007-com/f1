@@ -52,10 +52,10 @@ class MyThemeConfig {
             other.mode == mode &&
             other.palette == palette &&
             other.typography == typography &&
-            other.customSeedColor.value == customSeedColor.value;
+            other.customSeedColor.toARGB32() == customSeedColor.toARGB32();
   }
 
   @override
   int get hashCode =>
-      Object.hash(mode, palette, typography, customSeedColor.value);
+      Object.hash(mode, palette, typography, customSeedColor.toARGB32());
 }
