@@ -19,7 +19,7 @@ class HomePage extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Text(
-            'Accueil',
+            'Home',
             style: Theme.of(context).textTheme.headlineMedium,
           ),
         ),

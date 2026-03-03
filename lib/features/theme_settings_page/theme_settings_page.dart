@@ -30,9 +30,9 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
             ColorPickerType.accent: true,
             ColorPickerType.wheel: true,
           },
-          heading: const Text('Choisir une couleur'),
+          heading: const Text('Choose a color'),
           subheading: const Text('Palette'),
-          wheelSubheading: const Text('Roue'),
+          wheelSubheading: const Text('Wheel'),
           showMaterialName: true,
           showColorCode: true,
           copyPasteBehavior: const ColorPickerCopyPasteBehavior(
@@ -126,13 +126,13 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
               FilledButton.icon(
                 onPressed: () => _pickCustomColor(context),
                 icon: const Icon(Icons.colorize),
-                label: const Text('Choisir une couleur personnalisée'),
+                label: const Text('Choose a custom color'),
               ),
 
               const SizedBox(height: 24),
 
               Text(
-                'Typographie',
+                'Typography',
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: 8),
@@ -158,7 +158,7 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
 
               const SizedBox(height: 24),
 
-              Text('Aperçu', style: Theme.of(context).textTheme.titleLarge),
+              Text('Preview', style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 8),
 
               Card(
@@ -168,12 +168,12 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Titre',
+                        'Title',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
                       const Text(
-                        'Ceci est un aperçu de la typographie et des couleurs.',
+                        'This is a preview of the typography and colors.',
                       ),
                       const SizedBox(height: 12),
                       Wrap(

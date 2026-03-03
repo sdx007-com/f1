@@ -94,7 +94,7 @@ class MyGraphicCharterPreview extends StatelessWidget {
               const TextField(
                 decoration: InputDecoration(
                   border: OutlineInputBorder(),
-                  labelText: 'Champ de saisie',
+                  labelText: 'Input field',
                   hintText: 'Lorem ipsum',
                 ),
               ),

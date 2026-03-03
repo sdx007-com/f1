@@ -9,10 +9,10 @@ extension MyAppDestinationUi on MyAppDestination {
         return 'Home';
 
       case MyAppDestination.page1:
-        return 'Page 1';
+        return 'Test page';
 
       case MyAppDestination.page2:
-        return 'Page 2';
+        return 'Graphic Chart';
     }
   }
 

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'my_graphic_charter_preview.dart';
 
-class Page2Page extends StatelessWidget {
-  const Page2Page({super.key});
+class GraphicChartPage extends StatelessWidget {
+  const GraphicChartPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +14,7 @@ class Page2Page extends StatelessWidget {
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text(
-              'Charte graphique',
+              'Graphic charter',
               style: Theme.of(context).textTheme.headlineMedium,
             ),
           ),

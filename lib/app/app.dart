@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../core/di/app_scope.dart';
 import '../core/routing/app_routes.dart';
-import '../features/home/home_page.dart';
-import '../features/page1/page1_page.dart';
-import '../features/page2/page2_page.dart';
-import '../features/theme_settings/theme_settings_page.dart';
+import '../features/graphic_charter_page/graphic_charter_page.dart';
+import '../features/home_page/home_page.dart';
+import '../features/test_page/test_page.dart';
+import '../features/theme_settings_page/theme_settings_page.dart';
 import '../shared/widgets/header/my_app_header.dart';
 import 'layout/my_adaptive_scaffold.dart';
 
@@ -15,8 +15,8 @@ class MyApp extends StatelessWidget {
 
     static const List<Widget> _pages = [
         HomePage(),
-        Page1Page(),
-        Page2Page(),
+        TestPage(),
+        GraphicChartPage(),
     ];
 
     @override
