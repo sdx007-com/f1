@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../navigation/my_app_destination.dart';
 import 'my_window_size_class.dart';
 
@@ -37,24 +38,24 @@ class MyAdaptiveScaffold extends StatelessWidget {
     return IndexedStack(index: index, children: pages);
   }
 
-  List<NavigationDestination> _destinations() {
+  List<NavigationDestination> _destinations(BuildContext context) {
     return [
       for (final destination in MyAppDestination.values)
         NavigationDestination(
           icon: Icon(destination.iconOutlined),
           selectedIcon: Icon(destination.iconFilled),
-          label: destination.label,
+          label: destination.label(context),
         ),
     ];
   }
 
-  List<NavigationRailDestination> _railDestinations() {
+  List<NavigationRailDestination> _railDestinations(BuildContext context) {
     return [
       for (final destination in MyAppDestination.values)
         NavigationRailDestination(
           icon: Icon(destination.iconOutlined),
           selectedIcon: Icon(destination.iconFilled),
-          label: Text(destination.label),
+          label: Text(destination.label(context)),
         ),
     ];
   }
@@ -67,13 +68,13 @@ class MyAdaptiveScaffold extends StatelessWidget {
           child: ListView(
             padding: EdgeInsets.zero,
             children: [
-              const ListTile(title: Text('Navigation')),
+              ListTile(title: Text(context.l10n.navigation)),
 
               for (final destination in MyAppDestination.values)
                 ListTile(
                   selected: destination.index == index,
                   leading: Icon(destination.iconOutlined),
-                  title: Text(destination.label),
+                  title: Text(destination.label(context)),
                   onTap: () {
                     Navigator.of(context).pop();
                     onNavigation(destination.index);
@@ -87,7 +88,7 @@ class MyAdaptiveScaffold extends StatelessWidget {
       bottomNavigationBar: NavigationBar(
         selectedIndex: index,
         onDestinationSelected: onNavigation,
-        destinations: _destinations(),
+        destinations: _destinations(context),
       ),
     );
   }
@@ -100,7 +101,7 @@ class MyAdaptiveScaffold extends StatelessWidget {
           NavigationRail(
             selectedIndex: index,
             onDestinationSelected: onNavigation,
-            destinations: _railDestinations(),
+            destinations: _railDestinations(context),
           ),
           const VerticalDivider(width: 1),
           Expanded(child: _body()),
@@ -118,7 +119,7 @@ class MyAdaptiveScaffold extends StatelessWidget {
             extended: true,
             selectedIndex: index,
             onDestinationSelected: onNavigation,
-            destinations: _railDestinations(),
+            destinations: _railDestinations(context),
           ),
           const VerticalDivider(width: 1),
           Expanded(child: _body()),

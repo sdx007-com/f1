@@ -5,6 +5,7 @@ import '../../app/theme/my_theme_mode_setting.dart';
 import '../../app/theme/my_theme_palette.dart';
 import '../../app/theme/my_theme_typography.dart';
 import '../../core/di/app_scope.dart';
+import '../../core/l10n/l10n.dart';
 
 class ThemeSettingsPage extends StatefulWidget {
   const ThemeSettingsPage({super.key});
@@ -16,6 +17,7 @@ class ThemeSettingsPage extends StatefulWidget {
 class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
   Future<void> _pickCustomColor(BuildContext context) async {
     final controller = AppScope.of(context).themeController;
+    final l10n = context.l10n;
 
     Color picked = controller.config.customSeedColor;
 
@@ -30,9 +32,9 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
             ColorPickerType.accent: true,
             ColorPickerType.wheel: true,
           },
-          heading: const Text('Choose a color'),
-          subheading: const Text('Palette'),
-          wheelSubheading: const Text('Wheel'),
+          heading: Text(l10n.chooseColor),
+          subheading: Text(l10n.palette),
+          wheelSubheading: Text(l10n.wheel),
           showMaterialName: true,
           showColorCode: true,
           copyPasteBehavior: const ColorPickerCopyPasteBehavior(
@@ -56,6 +58,7 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
   @override
   Widget build(BuildContext context) {
     final controller = AppScope.of(context).themeController;
+    final l10n = context.l10n;
 
     return AnimatedBuilder(
       animation: controller,
@@ -63,28 +66,28 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
         final config = controller.config;
 
         return Scaffold(
-          appBar: AppBar(title: const Text('Theme settings')),
+          appBar: AppBar(title: Text(l10n.themeSettings)),
           body: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              Text('Mode', style: Theme.of(context).textTheme.titleLarge),
+              Text(l10n.mode, style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 8),
               SegmentedButton<MyThemeModeSetting>(
-                segments: const [
+                segments: [
                   ButtonSegment(
                     value: MyThemeModeSetting.system,
-                    label: Text('System'),
-                    icon: Icon(Icons.brightness_auto),
+                    label: Text(l10n.system),
+                    icon: const Icon(Icons.brightness_auto),
                   ),
                   ButtonSegment(
                     value: MyThemeModeSetting.light,
-                    label: Text('Light'),
-                    icon: Icon(Icons.light_mode),
+                    label: Text(l10n.light),
+                    icon: const Icon(Icons.light_mode),
                   ),
                   ButtonSegment(
                     value: MyThemeModeSetting.dark,
-                    label: Text('Dark'),
-                    icon: Icon(Icons.dark_mode),
+                    label: Text(l10n.dark),
+                    icon: const Icon(Icons.dark_mode),
                   ),
                 ],
                 selected: <MyThemeModeSetting>{config.mode},
@@ -98,7 +101,7 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
 
               const SizedBox(height: 24),
 
-              Text('Palette', style: Theme.of(context).textTheme.titleLarge),
+              Text(l10n.palette, style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 8),
               DropdownButtonFormField<MyThemePalette>(
                 initialValue: config.palette,
@@ -106,7 +109,7 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
                     .map(
                       (p) => DropdownMenuItem(
                         value: p,
-                        child: Text(_paletteLabel(p)),
+                        child: Text(_paletteLabel(context, p)),
                       ),
                     )
                     .toList(),
@@ -116,9 +119,9 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
                   }
                   controller.setPalette(palette);
                 },
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
-                  labelText: 'Palette',
+                decoration: InputDecoration(
+                  border: const OutlineInputBorder(),
+                  labelText: l10n.palette,
                 ),
               ),
               const SizedBox(height: 12),
@@ -126,25 +129,25 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
               FilledButton.icon(
                 onPressed: () => _pickCustomColor(context),
                 icon: const Icon(Icons.colorize),
-                label: const Text('Choose a custom color'),
+                label: Text(l10n.chooseCustomColor),
               ),
 
               const SizedBox(height: 24),
 
               Text(
-                'Typography',
+                l10n.typography,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: 8),
               SegmentedButton<MyThemeTypography>(
-                segments: const [
+                segments: [
                   ButtonSegment(
                     value: MyThemeTypography.defaultMaterial,
-                    label: Text('Material'),
+                    label: Text(l10n.materialTypography),
                   ),
                   ButtonSegment(
                     value: MyThemeTypography.frenchTouch,
-                    label: Text('FrenchTouch'),
+                    label: Text(l10n.frenchTouchTypography),
                   ),
                 ],
                 selected: <MyThemeTypography>{config.typography},
@@ -158,7 +161,7 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
 
               const SizedBox(height: 24),
 
-              Text('Preview', style: Theme.of(context).textTheme.titleLarge),
+              Text(l10n.preview, style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 8),
 
               Card(
@@ -168,13 +171,11 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Title',
+                        l10n.title,
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       const SizedBox(height: 8),
-                      const Text(
-                        'This is a preview of the typography and colors.',
-                      ),
+                      Text(l10n.previewDescription),
                       const SizedBox(height: 12),
                       Wrap(
                         spacing: 8,
@@ -182,15 +183,15 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
                         children: [
                           FilledButton(
                             onPressed: () {},
-                            child: const Text('Primary'),
+                            child: Text(l10n.primary),
                           ),
                           OutlinedButton(
                             onPressed: () {},
-                            child: const Text('Outlined'),
+                            child: Text(l10n.outlined),
                           ),
                           TextButton(
                             onPressed: () {},
-                            child: const Text('Text'),
+                            child: Text(l10n.textButton),
                           ),
                         ],
                       ),
@@ -205,19 +206,21 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
     );
   }
 
-  String _paletteLabel(MyThemePalette palette) {
+  String _paletteLabel(BuildContext context, MyThemePalette palette) {
+    final l10n = context.l10n;
+
     switch (palette) {
       case MyThemePalette.material:
-        return 'Material';
+        return l10n.paletteMaterial;
 
       case MyThemePalette.orange:
-        return 'Orange';
+        return l10n.paletteOrange;
 
       case MyThemePalette.lime:
-        return 'Lime';
+        return l10n.paletteLime;
 
       case MyThemePalette.custom:
-        return 'Custom';
+        return l10n.paletteCustom;
     }
   }
 }

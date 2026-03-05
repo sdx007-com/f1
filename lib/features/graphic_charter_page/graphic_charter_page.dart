@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
 import 'my_graphic_charter_preview.dart';
 
 class GraphicChartPage extends StatelessWidget {
@@ -14,7 +15,7 @@ class GraphicChartPage extends StatelessWidget {
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text(
-              'Graphic charter',
+              context.l10n.graphicCharterPageTitle,
               style: Theme.of(context).textTheme.headlineMedium,
             ),
           ),

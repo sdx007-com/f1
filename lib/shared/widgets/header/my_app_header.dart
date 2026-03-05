@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/di/app_scope.dart';
+import '../../../core/l10n/l10n.dart';
 import 'my_account_menu_button.dart';
 import 'my_brand_logo.dart';
 import 'my_theme_mode_switch.dart';
@@ -13,11 +14,11 @@ class MyAppHeader extends StatelessWidget implements PreferredSizeWidget {
     final themeController = AppScope.of(context).themeController;
 
     return AppBar(
-      title: const Row(
+      title: Row(
         children: [
-          MyBrandLogo(size: 40),
-          SizedBox(width: 12),
-          Text('Easy Life'),
+          const MyBrandLogo(size: 40),
+          const SizedBox(width: 12),
+          Text(context.l10n.appTitle),
         ],
       ),
       actions: [

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/locale/my_locale_controller.dart';
 import '../../app/navigation/my_navigation_controller.dart';
 import '../../app/theme/my_theme_controller.dart';
 
@@ -27,6 +28,7 @@ class AppScope extends StatefulWidget {
 class _AppScopeState extends State<AppScope> {
   late final MyThemeController _themeController;
   late final MyNavigationController _navigationController;
+  late final MyLocaleController _localeController;
 
   @override
   void initState() {
@@ -34,12 +36,14 @@ class _AppScopeState extends State<AppScope> {
 
     _themeController = MyThemeController();
     _navigationController = MyNavigationController();
+    _localeController = MyLocaleController();
   }
 
   @override
   void dispose() {
     _themeController.dispose();
     _navigationController.dispose();
+    _localeController.dispose();
 
     super.dispose();
   }
@@ -50,6 +54,7 @@ class _AppScopeState extends State<AppScope> {
       data: AppScopeData(
         themeController: _themeController,
         navigationController: _navigationController,
+        localeController: _localeController,
       ),
       child: widget.child,
     );
@@ -61,10 +66,12 @@ class AppScopeData {
   const AppScopeData({
     required this.themeController,
     required this.navigationController,
+    required this.localeController,
   });
 
   final MyThemeController themeController;
   final MyNavigationController navigationController;
+  final MyLocaleController localeController;
 }
 
 class _AppScopeInherited extends InheritedWidget {

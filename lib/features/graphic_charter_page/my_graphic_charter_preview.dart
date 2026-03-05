@@ -1,63 +1,64 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
+
 class MyGraphicCharterPreview extends StatelessWidget {
   const MyGraphicCharterPreview({super.key});
 
-  static const String loremShort =
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit.';
-
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return ListView(
       padding: const EdgeInsets.only(bottom: 24),
       children: [
-        _sectionTitle(context, 'Headings'),
+        _sectionTitle(context, l10n.headings),
 
         _textSample(
           context,
-          'Display Large',
+          l10n.displayLarge,
           Theme.of(context).textTheme.displayLarge,
         ),
         _spacer(12),
         _textSample(
           context,
-          'Display Medium',
+          l10n.displayMedium,
           Theme.of(context).textTheme.displayMedium,
         ),
         _spacer(12),
         _textSample(
           context,
-          'Headline Large',
+          l10n.headlineLarge,
           Theme.of(context).textTheme.headlineLarge,
         ),
         _spacer(12),
         _textSample(
           context,
-          'Headline Medium',
+          l10n.headlineMedium,
           Theme.of(context).textTheme.headlineMedium,
         ),
         _spacer(12),
         _textSample(
           context,
-          'Title Large',
+          l10n.titleLarge,
           Theme.of(context).textTheme.titleLarge,
         ),
         _spacer(12),
         _textSample(
           context,
-          'Body Large',
+          l10n.bodyLarge,
           Theme.of(context).textTheme.bodyLarge,
         ),
         _spacer(24),
 
-        _sectionTitle(context, 'Spacing'),
+        _sectionTitle(context, l10n.spacing),
 
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Espacements: 4 / 8 / 12 / 16 / 24'),
+              Text(l10n.spacingValues),
               _spacer(4),
               _spacer(8),
               _spacer(12),
@@ -69,7 +70,7 @@ class MyGraphicCharterPreview extends StatelessWidget {
 
         _spacer(24),
 
-        _sectionTitle(context, 'Elements'),
+        _sectionTitle(context, l10n.elements),
 
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -80,22 +81,25 @@ class MyGraphicCharterPreview extends StatelessWidget {
                 spacing: 12,
                 runSpacing: 12,
                 children: [
-                  FilledButton(onPressed: () {}, child: const Text('Primary')),
+                  FilledButton(
+                    onPressed: () {},
+                    child: Text(l10n.primary),
+                  ),
                   OutlinedButton(
                     onPressed: () {},
-                    child: const Text('Outlined'),
+                    child: Text(l10n.outlined),
                   ),
-                  TextButton(onPressed: () {}, child: const Text('Text')),
+                  TextButton(onPressed: () {}, child: Text(l10n.textButton)),
                 ],
               ),
 
               _spacer(16),
 
-              const TextField(
+              TextField(
                 decoration: InputDecoration(
-                  border: OutlineInputBorder(),
-                  labelText: 'Input field',
-                  hintText: 'Lorem ipsum',
+                  border: const OutlineInputBorder(),
+                  labelText: l10n.inputField,
+                  hintText: l10n.inputHint,
                 ),
               ),
 
@@ -108,11 +112,11 @@ class MyGraphicCharterPreview extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Card title',
+                        l10n.cardTitle,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       _spacer(8),
-                      const Text(loremShort),
+                      Text(l10n.loremShort),
                     ],
                   ),
                 ),
@@ -123,10 +127,10 @@ class MyGraphicCharterPreview extends StatelessWidget {
               ListTile(
                 leading: const Icon(Icons.info_outline),
                 title: Text(
-                  'ListTile',
+                  l10n.listTileTitle,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
-                subtitle: const Text(loremShort),
+                subtitle: Text(l10n.loremShort),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () {},
               ),
@@ -152,7 +156,7 @@ class MyGraphicCharterPreview extends StatelessWidget {
         children: [
           Text(label, style: Theme.of(context).textTheme.labelLarge),
           _spacer(4),
-          Text('Lorem ipsum', style: style),
+          Text(context.l10n.loremWord, style: style),
         ],
       ),
     );

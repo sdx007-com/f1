@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/l10n.dart';
+
 enum MyAppDestination { home, page1, page2 }
 
 extension MyAppDestinationUi on MyAppDestination {
-  String get label {
+  String label(BuildContext context) {
     switch (this) {
       case MyAppDestination.home:
-        return 'Home';
+        return context.l10n.destinationHome;
 
       case MyAppDestination.page1:
-        return 'Test page';
+        return context.l10n.destinationTestPage;
 
       case MyAppDestination.page2:
-        return 'Graphic Chart';
+        return context.l10n.destinationGraphicChart;
     }
   }
 
