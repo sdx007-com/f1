@@ -18,12 +18,10 @@ void main() {
       await tester.tap(find.byIcon(Icons.person));
       await tester.pumpAndSettle();
 
-      await tester.tap(
-        find.ancestor(
-          of: find.text('French').last,
-          matching: find.byType(CheckedPopupMenuItem<String>),
-        ),
+      final dropdown = tester.widget<DropdownMenu<String>>(
+        find.byType(DropdownMenu<String>),
       );
+      dropdown.onSelected?.call('fr');
       await tester.pumpAndSettle();
 
       expect(find.text('Accueil'), findsWidgets);

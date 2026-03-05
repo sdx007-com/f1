@@ -15,6 +15,7 @@ class MyAccountMenuButton extends StatelessWidget {
     final selectedLanguageCode =
         localeController.locale?.languageCode ??
         Localizations.localeOf(context).languageCode;
+    const popupWidth = 240.0;
 
     return Builder(
       builder: (buttonContext) => IconButton(
@@ -31,6 +32,7 @@ class MyAccountMenuButton extends StatelessWidget {
 
           final selected = await showMenu<String>(
             context: buttonContext,
+            constraints: const BoxConstraints.tightFor(width: popupWidth),
             position: RelativeRect.fromLTRB(
               topRight.dx,
               kToolbarHeight,
@@ -42,15 +44,32 @@ class MyAccountMenuButton extends StatelessWidget {
                 enabled: false,
                 child: Text(context.l10n.language),
               ),
-              CheckedPopupMenuItem<String>(
-                value: 'lang_en',
-                checked: selectedLanguageCode == 'en',
-                child: Text(context.l10n.languageEnglish),
-              ),
-              CheckedPopupMenuItem<String>(
-                value: 'lang_fr',
-                checked: selectedLanguageCode == 'fr',
-                child: Text(context.l10n.languageFrench),
+              PopupMenuItem<String>(
+                enabled: false,
+                child: SizedBox(
+                  width: double.infinity,
+                  child: DropdownMenu<String>(
+                    expandedInsets: EdgeInsets.zero,
+                    initialSelection: selectedLanguageCode,
+                    dropdownMenuEntries: [
+                      DropdownMenuEntry<String>(
+                        value: 'en',
+                        label: context.l10n.languageEnglish,
+                      ),
+                      DropdownMenuEntry<String>(
+                        value: 'fr',
+                        label: context.l10n.languageFrench,
+                      ),
+                    ],
+                    onSelected: (value) {
+                      if (value == null) {
+                        return;
+                      }
+                      localeController.setLocale(Locale(value));
+                      Navigator.of(buttonContext).pop();
+                    },
+                  ),
+                ),
               ),
               const PopupMenuDivider(),
               PopupMenuItem<String>(
@@ -69,12 +88,6 @@ class MyAccountMenuButton extends StatelessWidget {
               unawaited(
                 Navigator.of(buttonContext).pushNamed(AppRoutes.themeSettings),
               );
-              return;
-            case 'lang_en':
-              localeController.setLocale(const Locale('en'));
-              return;
-            case 'lang_fr':
-              localeController.setLocale(const Locale('fr'));
               return;
             case null:
               return;
