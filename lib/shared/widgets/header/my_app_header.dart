@@ -7,13 +7,20 @@ import 'my_brand_logo.dart';
 import 'my_theme_mode_switch.dart';
 
 class MyAppHeader extends StatelessWidget implements PreferredSizeWidget {
-  const MyAppHeader({super.key});
+  const MyAppHeader({required this.onMenuPressed, super.key});
+
+  final VoidCallback onMenuPressed;
 
   @override
   Widget build(BuildContext context) {
     final themeController = AppScope.of(context).themeController;
 
     return AppBar(
+      automaticallyImplyLeading: false,
+      leading: IconButton(
+        icon: const Icon(Icons.menu),
+        onPressed: onMenuPressed,
+      ),
       title: Row(
         children: [
           const MyBrandLogo(size: 40),

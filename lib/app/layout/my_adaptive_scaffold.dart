@@ -1,22 +1,29 @@
 import 'package:flutter/material.dart';
 
 import '../../core/l10n/l10n.dart';
+import '../../shared/widgets/header/my_app_header.dart';
 import '../navigation/my_app_destination.dart';
 import 'my_window_size_class.dart';
 
-class MyAdaptiveScaffold extends StatelessWidget {
+class MyAdaptiveScaffold extends StatefulWidget {
   const MyAdaptiveScaffold({
-    required this.header,
     required this.pages,
     required this.index,
     required this.onNavigation,
     super.key,
   });
 
-  final PreferredSizeWidget header;
   final List<Widget> pages;
   final int index;
   final ValueChanged<int> onNavigation;
+
+  @override
+  State<MyAdaptiveScaffold> createState() => _MyAdaptiveScaffoldState();
+}
+
+class _MyAdaptiveScaffoldState extends State<MyAdaptiveScaffold> {
+  final GlobalKey<ScaffoldState> _mobileScaffoldKey = GlobalKey<ScaffoldState>();
+  bool _isRailExpanded = true;
 
   @override
   Widget build(BuildContext context) {
@@ -25,17 +32,15 @@ class MyAdaptiveScaffold extends StatelessWidget {
     switch (sizeClass) {
       case MyWindowSizeClass.compact:
         return _mobile(context);
-
       case MyWindowSizeClass.medium:
         return _tablet(context);
-
       case MyWindowSizeClass.expanded:
         return _desktop(context);
     }
   }
 
   Widget _body() {
-    return IndexedStack(index: index, children: pages);
+    return IndexedStack(index: widget.index, children: widget.pages);
   }
 
   List<NavigationDestination> _destinations(BuildContext context) {
@@ -62,7 +67,12 @@ class MyAdaptiveScaffold extends StatelessWidget {
 
   Widget _mobile(BuildContext context) {
     return Scaffold(
-      appBar: header,
+      key: _mobileScaffoldKey,
+      appBar: MyAppHeader(
+        onMenuPressed: () {
+          _mobileScaffoldKey.currentState?.openDrawer();
+        },
+      ),
       drawer: Drawer(
         child: SafeArea(
           child: ListView(
@@ -72,12 +82,12 @@ class MyAdaptiveScaffold extends StatelessWidget {
 
               for (final destination in MyAppDestination.values)
                 ListTile(
-                  selected: destination.index == index,
+                  selected: destination.index == widget.index,
                   leading: Icon(destination.iconOutlined),
                   title: Text(destination.label(context)),
                   onTap: () {
                     Navigator.of(context).pop();
-                    onNavigation(destination.index);
+                    widget.onNavigation(destination.index);
                   },
                 ),
             ],
@@ -86,8 +96,8 @@ class MyAdaptiveScaffold extends StatelessWidget {
       ),
       body: _body(),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: index,
-        onDestinationSelected: onNavigation,
+        selectedIndex: widget.index,
+        onDestinationSelected: widget.onNavigation,
         destinations: _destinations(context),
       ),
     );
@@ -95,12 +105,19 @@ class MyAdaptiveScaffold extends StatelessWidget {
 
   Widget _tablet(BuildContext context) {
     return Scaffold(
-      appBar: header,
+      appBar: MyAppHeader(
+        onMenuPressed: () {
+          setState(() {
+            _isRailExpanded = !_isRailExpanded;
+          });
+        },
+      ),
       body: Row(
         children: [
           NavigationRail(
-            selectedIndex: index,
-            onDestinationSelected: onNavigation,
+            extended: _isRailExpanded,
+            selectedIndex: widget.index,
+            onDestinationSelected: widget.onNavigation,
             destinations: _railDestinations(context),
           ),
           const VerticalDivider(width: 1),
@@ -112,13 +129,19 @@ class MyAdaptiveScaffold extends StatelessWidget {
 
   Widget _desktop(BuildContext context) {
     return Scaffold(
-      appBar: header,
+      appBar: MyAppHeader(
+        onMenuPressed: () {
+          setState(() {
+            _isRailExpanded = !_isRailExpanded;
+          });
+        },
+      ),
       body: Row(
         children: [
           NavigationRail(
-            extended: true,
-            selectedIndex: index,
-            onDestinationSelected: onNavigation,
+            extended: _isRailExpanded,
+            selectedIndex: widget.index,
+            onDestinationSelected: widget.onNavigation,
             destinations: _railDestinations(context),
           ),
           const VerticalDivider(width: 1),
