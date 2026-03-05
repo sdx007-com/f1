@@ -16,42 +16,71 @@ class MyAccountMenuButton extends StatelessWidget {
         localeController.locale?.languageCode ??
         Localizations.localeOf(context).languageCode;
 
-    return PopupMenuButton<String>(
-      icon: const Icon(Icons.person),
-      onSelected: (value) {
-        switch (value) {
-          case 'theme_settings':
-            unawaited(Navigator.of(context).pushNamed(AppRoutes.themeSettings));
+    return Builder(
+      builder: (buttonContext) => IconButton(
+        icon: const Icon(Icons.person),
+        onPressed: () async {
+          final overlay =
+              Overlay.of(buttonContext).context.findRenderObject() as RenderBox;
+          final button = buttonContext.findRenderObject() as RenderBox;
+          final topRight = button.localToGlobal(
+            Offset(button.size.width, 0),
+            ancestor: overlay,
+          );
+          final right = overlay.size.width - topRight.dx;
+
+          final selected = await showMenu<String>(
+            context: buttonContext,
+            position: RelativeRect.fromLTRB(
+              topRight.dx,
+              kToolbarHeight,
+              right,
+              overlay.size.height - kToolbarHeight,
+            ),
+            items: [
+              PopupMenuItem<String>(
+                enabled: false,
+                child: Text(context.l10n.language),
+              ),
+              CheckedPopupMenuItem<String>(
+                value: 'lang_en',
+                checked: selectedLanguageCode == 'en',
+                child: Text(context.l10n.languageEnglish),
+              ),
+              CheckedPopupMenuItem<String>(
+                value: 'lang_fr',
+                checked: selectedLanguageCode == 'fr',
+                child: Text(context.l10n.languageFrench),
+              ),
+              const PopupMenuDivider(),
+              PopupMenuItem<String>(
+                value: 'theme_settings',
+                child: Text(context.l10n.themeSettings),
+              ),
+            ],
+          );
+
+          if (!buttonContext.mounted) {
             return;
-          case 'lang_en':
-            localeController.setLocale(const Locale('en'));
-            return;
-          case 'lang_fr':
-            localeController.setLocale(const Locale('fr'));
-            return;
-        }
-      },
-      itemBuilder: (_) => [
-        PopupMenuItem<String>(
-          enabled: false,
-          child: Text(context.l10n.language),
-        ),
-        CheckedPopupMenuItem<String>(
-          value: 'lang_en',
-          checked: selectedLanguageCode == 'en',
-          child: Text(context.l10n.languageEnglish),
-        ),
-        CheckedPopupMenuItem<String>(
-          value: 'lang_fr',
-          checked: selectedLanguageCode == 'fr',
-          child: Text(context.l10n.languageFrench),
-        ),
-        const PopupMenuDivider(),
-        PopupMenuItem<String>(
-          value: 'theme_settings',
-          child: Text(context.l10n.themeSettings),
-        ),
-      ],
+          }
+
+          switch (selected) {
+            case 'theme_settings':
+              unawaited(
+                Navigator.of(buttonContext).pushNamed(AppRoutes.themeSettings),
+              );
+              return;
+            case 'lang_en':
+              localeController.setLocale(const Locale('en'));
+              return;
+            case 'lang_fr':
+              localeController.setLocale(const Locale('fr'));
+              return;
+            case null:
+              return;
+          }
+        },
+      ),
     );
   }
 }
