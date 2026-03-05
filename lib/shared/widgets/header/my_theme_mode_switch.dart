@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../app/theme/my_theme_controller.dart';
 import '../../../app/theme/my_theme_mode_setting.dart';
-import '../../../core/l10n/l10n.dart';
 
 class MyThemeModeSwitch extends StatelessWidget {
   const MyThemeModeSwitch({required this.controller, super.key});
@@ -11,30 +10,32 @@ class MyThemeModeSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SegmentedButton<MyThemeModeSetting>(
-      segments: [
-        ButtonSegment(
-          value: MyThemeModeSetting.system,
-          label: Text(context.l10n.system),
-          icon: const Icon(Icons.brightness_auto),
-        ),
-        ButtonSegment(
-          value: MyThemeModeSetting.light,
-          label: Text(context.l10n.light),
-          icon: const Icon(Icons.light_mode),
-        ),
-        ButtonSegment(
-          value: MyThemeModeSetting.dark,
-          label: Text(context.l10n.dark),
-          icon: const Icon(Icons.dark_mode),
-        ),
-      ],
-      selected: <MyThemeModeSetting>{controller.config.mode},
-      onSelectionChanged: (selection) {
-        if (selection.isEmpty) {
-          return;
-        }
-        controller.setMode(selection.first);
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (_, _) {
+        final mode = controller.config.mode;
+        final isDarkSelected = switch (mode) {
+          MyThemeModeSetting.dark => true,
+          MyThemeModeSetting.light => false,
+          MyThemeModeSetting.system =>
+            MediaQuery.platformBrightnessOf(context) == Brightness.dark,
+        };
+
+        return Switch(
+          value: isDarkSelected,
+          onChanged: (isDark) {
+            controller.setMode(
+              isDark ? MyThemeModeSetting.dark : MyThemeModeSetting.light,
+            );
+          },
+          thumbIcon: WidgetStateProperty.resolveWith<Icon?>((states) {
+            final selected = states.contains(WidgetState.selected);
+            return Icon(
+              selected ? Icons.dark_mode : Icons.light_mode,
+              size: 16,
+            );
+          }),
+        );
       },
     );
   }
