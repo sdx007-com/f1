@@ -27,7 +27,6 @@ flutter:
     assets:
         - assets/images/
         - assets/icons/
-        - assets/icons/MyBrandLogo.svg
 
     fonts:
         - family: Marianne
