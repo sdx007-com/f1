@@ -58,4 +58,24 @@ void main() {
     expect(find.text('Theme settings'), findsWidgets);
     expect(find.text('Mode'), findsOneWidget);
   });
+
+  testWidgets('account language dropdown disables focus/search on touch', (
+    tester,
+  ) async {
+    tester.binding.platformDispatcher.localeTestValue = const Locale('en');
+    addTearDown(tester.binding.platformDispatcher.clearLocaleTestValue);
+
+    await tester.pumpWidget(const AppScope(child: MyApp()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.person));
+    await tester.pumpAndSettle();
+
+    final dropdown = tester.widget<DropdownMenu<String>>(
+      find.byType(DropdownMenu<String>),
+    );
+
+    expect(dropdown.requestFocusOnTap, false);
+    expect(dropdown.enableSearch, false);
+  });
 }

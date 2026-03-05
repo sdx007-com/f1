@@ -16,6 +16,8 @@ class MyAccountMenuButton extends StatelessWidget {
         localeController.locale?.languageCode ??
         Localizations.localeOf(context).languageCode;
     const popupWidth = 240.0;
+    final isTouchPrimaryInput =
+        !WidgetsBinding.instance.mouseTracker.mouseIsConnected;
 
     return Builder(
       builder: (buttonContext) => IconButton(
@@ -50,6 +52,8 @@ class MyAccountMenuButton extends StatelessWidget {
                   width: double.infinity,
                   child: DropdownMenu<String>(
                     expandedInsets: EdgeInsets.zero,
+                    requestFocusOnTap: !isTouchPrimaryInput,
+                    enableSearch: !isTouchPrimaryInput,
                     initialSelection: selectedLanguageCode,
                     dropdownMenuEntries: [
                       DropdownMenuEntry<String>(
