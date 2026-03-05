@@ -19,6 +19,8 @@ class MyAccountMenuButton extends StatelessWidget {
       'fr' => context.l10n.languageFlagFrench,
       _ => context.l10n.languageFlagEnglish,
     };
+    final selectedLanguageFlagSize =
+        (Theme.of(context).textTheme.bodyLarge?.fontSize ?? 14) * 2;
     const popupWidth = 240.0;
     final isTouchPrimaryInput =
         !WidgetsBinding.instance.mouseTracker.mouseIsConnected;
@@ -56,7 +58,13 @@ class MyAccountMenuButton extends StatelessWidget {
                   width: double.infinity,
                   child: Row(
                     children: [
-                      Text(selectedLanguageFlag),
+                      Text(
+                        selectedLanguageFlag,
+                        style: TextStyle(
+                          fontSize: selectedLanguageFlagSize,
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
+                      ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: DropdownMenu<String>(
