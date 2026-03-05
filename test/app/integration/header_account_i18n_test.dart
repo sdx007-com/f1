@@ -1,0 +1,63 @@
+import 'package:easy_life/app/app.dart';
+import 'package:easy_life/core/di/app_scope.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  testWidgets(
+    'account menu switches app locale from EN to FR and updates UI text',
+    (tester) async {
+      tester.binding.platformDispatcher.localeTestValue = const Locale('en');
+      addTearDown(tester.binding.platformDispatcher.clearLocaleTestValue);
+
+      await tester.pumpWidget(const AppScope(child: MyApp()));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Home'), findsWidgets);
+
+      await tester.tap(find.byIcon(Icons.person));
+      await tester.pumpAndSettle();
+
+      await tester.tap(
+        find.ancestor(
+          of: find.text('French').last,
+          matching: find.byType(CheckedPopupMenuItem<String>),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Accueil'), findsWidgets);
+    },
+  );
+
+  testWidgets('account menu appears below app bar', (tester) async {
+    tester.binding.platformDispatcher.localeTestValue = const Locale('en');
+    addTearDown(tester.binding.platformDispatcher.clearLocaleTestValue);
+
+    await tester.pumpWidget(const AppScope(child: MyApp()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.person));
+    await tester.pumpAndSettle();
+
+    final menuHeaderTop = tester.getTopLeft(find.text('Language')).dy;
+    expect(menuHeaderTop, greaterThanOrEqualTo(kToolbarHeight));
+  });
+
+  testWidgets('account menu opens theme settings route', (tester) async {
+    tester.binding.platformDispatcher.localeTestValue = const Locale('en');
+    addTearDown(tester.binding.platformDispatcher.clearLocaleTestValue);
+
+    await tester.pumpWidget(const AppScope(child: MyApp()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.person));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Theme settings'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Theme settings'), findsWidgets);
+    expect(find.text('Mode'), findsOneWidget);
+  });
+}

@@ -14,6 +14,7 @@ void main() {
 
     expect(captured.themeController, isNotNull);
     expect(captured.navigationController, isNotNull);
+    expect(captured.localeController, isNotNull);
   });
 }
 
