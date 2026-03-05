@@ -302,8 +302,20 @@ abstract class AppLocalizations {
   /// No description provided for @languageFrench.
   ///
   /// In en, this message translates to:
-  /// **'French'**
+  /// **'Français'**
   String get languageFrench;
+
+  /// No description provided for @languageFlagEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'🇬🇧'**
+  String get languageFlagEnglish;
+
+  /// No description provided for @languageFlagFrench.
+  ///
+  /// In en, this message translates to:
+  /// **'🇫🇷'**
+  String get languageFlagFrench;
 
   /// No description provided for @headings.
   ///

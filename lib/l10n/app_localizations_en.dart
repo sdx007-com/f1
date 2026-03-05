@@ -111,7 +111,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageEnglish => 'English';
 
   @override
-  String get languageFrench => 'French';
+  String get languageFrench => 'Français';
+
+  @override
+  String get languageFlagEnglish => '🇬🇧';
+
+  @override
+  String get languageFlagFrench => '🇫🇷';
 
   @override
   String get headings => 'Headings';
