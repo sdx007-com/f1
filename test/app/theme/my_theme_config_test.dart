@@ -36,21 +36,27 @@ void main() {
         mode: MyThemeModeSetting.light,
         palette: MyThemePalette.lime,
         typography: MyThemeTypography.frenchTouch,
-        customSeedColor: Color(0xFF123456),
+        customPrimarySeedColor: Color(0xFF123456),
+        customSecondarySeedColor: Color(0xFF654321),
+        customTertiarySeedColor: Color(0xFFABCDEF),
       );
 
       const b = MyThemeConfig(
         mode: MyThemeModeSetting.light,
         palette: MyThemePalette.lime,
         typography: MyThemeTypography.frenchTouch,
-        customSeedColor: Color(0xFF123456),
+        customPrimarySeedColor: Color(0xFF123456),
+        customSecondarySeedColor: Color(0xFF654321),
+        customTertiarySeedColor: Color(0xFFABCDEF),
       );
 
       const c = MyThemeConfig(
         mode: MyThemeModeSetting.dark,
         palette: MyThemePalette.lime,
         typography: MyThemeTypography.frenchTouch,
-        customSeedColor: Color(0xFF123456),
+        customPrimarySeedColor: Color(0xFF123456),
+        customSecondarySeedColor: Color(0xFF654321),
+        customTertiarySeedColor: Color(0xFFABCDEF),
       );
 
       expect(a, b);

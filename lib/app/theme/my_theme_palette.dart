@@ -19,14 +19,10 @@ extension MyThemePaletteExtension on MyThemePalette {
     }
   }
 
-  ColorScheme buildScheme(
-    Brightness brightness, {
-    required Color customSeedColor,
-  }) {
-    final seed = this == MyThemePalette.custom
-        ? customSeedColor
-        : defaultSeedColor();
-
-    return ColorScheme.fromSeed(seedColor: seed, brightness: brightness);
+  ColorScheme buildScheme(Brightness brightness) {
+    return ColorScheme.fromSeed(
+      seedColor: defaultSeedColor(),
+      brightness: brightness,
+    );
   }
 }

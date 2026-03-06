@@ -72,6 +72,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseCustomColor => 'Choose a custom color';
 
   @override
+  String get primarySeed => 'Primary color';
+
+  @override
+  String get secondarySeed => 'Secondary color';
+
+  @override
+  String get tertiarySeed => 'Tertiary color';
+
+  @override
   String get typography => 'Typography';
 
   @override
@@ -84,6 +93,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get preview => 'Preview';
 
   @override
+  String get previewTitleOnSurfaceContainer => 'Title (onSurface text on Surface Container)';
+
+  @override
+  String get previewTitleOnSurface => 'Title (onSurface text on Surface)';
+
+  @override
   String get title => 'Title';
 
   @override
@@ -91,6 +106,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get primary => 'Primary';
+
+  @override
+  String get secondary => 'Secondary';
+
+  @override
+  String get tertiary => 'Tertiary';
 
   @override
   String get outlined => 'Outlined';

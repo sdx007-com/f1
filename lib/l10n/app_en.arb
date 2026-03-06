@@ -1,57 +1,247 @@
 {
   "@@locale": "en",
   "appTitle": "Easy Life",
+  "@appTitle": {
+    "description": "Main application title displayed in top-level app chrome."
+  },
   "welcomeTitle": "Welcome",
+  "@welcomeTitle": {
+    "description": "Welcome title shown on the initial home screen."
+  },
   "welcomeSubtitle": "Adaptive Flutter Application",
+  "@welcomeSubtitle": {
+    "description": "Welcome subtitle briefly describing the app."
+  },
   "homeTitle": "Home",
+  "@homeTitle": {
+    "description": "Title for the home screen."
+  },
   "testPageTitle": "Test Page",
+  "@testPageTitle": {
+    "description": "Title for the test page."
+  },
   "graphicCharterPageTitle": "Graphic charter",
+  "@graphicCharterPageTitle": {
+    "description": "Title for the graphic charter page."
+  },
   "navigation": "Navigation",
+  "@navigation": {
+    "description": "Section label for navigation items."
+  },
   "destinationHome": "Home",
+  "@destinationHome": {
+    "description": "Navigation destination label for home."
+  },
   "destinationTestPage": "Test page",
+  "@destinationTestPage": {
+    "description": "Navigation destination label for test page."
+  },
   "destinationGraphicChart": "Graphic Chart",
+  "@destinationGraphicChart": {
+    "description": "Navigation destination label for graphic charter page."
+  },
   "themeSettings": "Theme settings",
+  "@themeSettings": {
+    "description": "Title of the theme settings screen."
+  },
   "mode": "Mode",
+  "@mode": {
+    "description": "Section label for theme mode selection."
+  },
   "system": "System",
+  "@system": {
+    "description": "Option label to follow the system theme."
+  },
   "light": "Light",
+  "@light": {
+    "description": "Option label to force light theme."
+  },
   "dark": "Dark",
+  "@dark": {
+    "description": "Option label to force dark theme."
+  },
   "palette": "Palette",
+  "@palette": {
+    "description": "Section label for color palette selection."
+  },
   "paletteMaterial": "Material",
+  "@paletteMaterial": {
+    "description": "Name of the default Material palette."
+  },
   "paletteOrange": "Orange",
+  "@paletteOrange": {
+    "description": "Name of the predefined orange palette."
+  },
   "paletteLime": "Lime",
+  "@paletteLime": {
+    "description": "Name of the predefined lime palette."
+  },
   "paletteCustom": "Custom",
+  "@paletteCustom": {
+    "description": "Name of the user-defined custom palette."
+  },
   "chooseCustomColor": "Choose a custom color",
+  "@chooseCustomColor": {
+    "description": "Action label to open the custom color picker."
+  },
+  "primarySeed": "Primary color",
+  "@primarySeed": {
+    "description": "Label for selecting the primary seed color."
+  },
+  "secondarySeed": "Secondary color",
+  "@secondarySeed": {
+    "description": "Label for selecting the secondary seed color."
+  },
+  "tertiarySeed": "Tertiary color",
+  "@tertiarySeed": {
+    "description": "Label for selecting the tertiary seed color."
+  },
   "typography": "Typography",
+  "@typography": {
+    "description": "Section label for typography settings."
+  },
   "materialTypography": "Material",
+  "@materialTypography": {
+    "description": "Option label for default Material typography."
+  },
   "frenchTouchTypography": "FrenchTouch",
+  "@frenchTouchTypography": {
+    "description": "Option label for the custom FrenchTouch typography."
+  },
   "preview": "Preview",
+  "@preview": {
+    "description": "Section title for theme visual previews."
+  },
+  "previewTitleOnSurfaceContainer": "Title (onSurface text on Surface Container)",
+  "@previewTitleOnSurfaceContainer": {
+    "description": "Demo title displayed on a surface container context."
+  },
+  "previewTitleOnSurface": "Title (onSurface text on Surface)",
+  "@previewTitleOnSurface": {
+    "description": "Demo title displayed directly on the main surface."
+  },
   "title": "Title",
+  "@title": {
+    "description": "Generic title label used in preview blocks."
+  },
   "previewDescription": "This is a preview of the typography and colors.",
+  "@previewDescription": {
+    "description": "Descriptive text shown in theme previews."
+  },
   "primary": "Primary",
+  "@primary": {
+    "description": "Label for the primary color role."
+  },
+  "secondary": "Secondary",
+  "@secondary": {
+    "description": "Label for the secondary color role."
+  },
+  "tertiary": "Tertiary",
+  "@tertiary": {
+    "description": "Label for the tertiary color role."
+  },
   "outlined": "Outlined",
+  "@outlined": {
+    "description": "Sample label for the outlined button style."
+  },
   "textButton": "Text",
+  "@textButton": {
+    "description": "Sample label for the text button style."
+  },
   "chooseColor": "Choose a color",
+  "@chooseColor": {
+    "description": "Dialog title for choosing a color."
+  },
   "wheel": "Wheel",
+  "@wheel": {
+    "description": "Label for the wheel tab in the color picker."
+  },
   "language": "Language",
+  "@language": {
+    "description": "Section label for language selection."
+  },
   "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Label for English language option."
+  },
   "languageFrench": "Français",
+  "@languageFrench": {
+    "description": "Label for French language option."
+  },
   "languageFlagEnglish": "🇬🇧",
+  "@languageFlagEnglish": {
+    "description": "Flag emoji used to represent English."
+  },
   "languageFlagFrench": "🇫🇷",
+  "@languageFlagFrench": {
+    "description": "Flag emoji used to represent French."
+  },
   "headings": "Headings",
+  "@headings": {
+    "description": "Section title for heading typography samples."
+  },
   "displayLarge": "Display Large",
+  "@displayLarge": {
+    "description": "Typography specimen label for Display Large."
+  },
   "displayMedium": "Display Medium",
+  "@displayMedium": {
+    "description": "Typography specimen label for Display Medium."
+  },
   "headlineLarge": "Headline Large",
+  "@headlineLarge": {
+    "description": "Typography specimen label for Headline Large."
+  },
   "headlineMedium": "Headline Medium",
+  "@headlineMedium": {
+    "description": "Typography specimen label for Headline Medium."
+  },
   "titleLarge": "Title Large",
+  "@titleLarge": {
+    "description": "Typography specimen label for Title Large."
+  },
   "bodyLarge": "Body Large",
+  "@bodyLarge": {
+    "description": "Typography specimen label for Body Large."
+  },
   "spacing": "Spacing",
+  "@spacing": {
+    "description": "Section title for spacing preview."
+  },
   "spacingValues": "Spacing: 4 / 8 / 12 / 16 / 24",
+  "@spacingValues": {
+    "description": "Text listing the reference spacing scale values."
+  },
   "elements": "Elements",
+  "@elements": {
+    "description": "Section title for UI element previews."
+  },
   "inputField": "Input field",
+  "@inputField": {
+    "description": "Input field label used in the preview."
+  },
   "inputHint": "Lorem ipsum",
+  "@inputHint": {
+    "description": "Hint text shown in the sample input field."
+  },
   "cardTitle": "Card title",
+  "@cardTitle": {
+    "description": "Sample title shown inside a demo card."
+  },
   "listTileTitle": "ListTile",
+  "@listTileTitle": {
+    "description": "Sample title shown in a demo ListTile."
+  },
   "loremWord": "Lorem ipsum",
+  "@loremWord": {
+    "description": "Single-word lorem sample used in typography preview."
+  },
   "loremShort": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-  "loremParagraph": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent imperdiet mi sed diam consequat convallis. In eget lectus varius, commodo tortor quis, accumsan ante. Cras et massa eu lacus auctor pretium. Aliquam eu tincidunt mi, pharetra auctor ante. Maecenas in ex viverra, porta nisl sed, dictum ante. Sed vitae velit rhoncus, finibus leo accumsan, eleifend turpis. Nulla facilisi. Duis a erat dui. Nulla dignissim felis non massa mattis ornare.\n\nSed auctor fermentum ligula sed gravida. Pellentesque euismod mauris eget lorem maximus, nec consequat ex lobortis. Curabitur vel sodales purus, eu mattis dolor. Quisque pharetra ipsum vel felis eleifend laoreet. Maecenas neque lorem, cursus mattis felis ut, volutpat consectetur urna. Nulla sit amet sem sit amet urna faucibus aliquam. Mauris sit amet rhoncus lorem, in placerat tellus. Proin viverra efficitur maximus. Praesent hendrerit leo at bibendum imperdiet. Ut massa justo, facilisis eget ex non, gravida elementum nunc. Praesent finibus erat orci, at viverra lorem auctor et. In at enim malesuada dui ultricies viverra. Nam interdum dui lectus.\n\nMorbi at est posuere, lacinia odio id, malesuada urna. Mauris ac condimentum turpis. Nunc vel luctus eros. Proin ac metus in augue interdum gravida at in purus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. In elementum commodo massa, ut ultrices odio porta sed. Maecenas vulputate porta finibus. Aenean venenatis facilisis luctus."
+  "@loremShort": {
+    "description": "Short lorem sentence used in preview content."
+  },
+  "loremParagraph": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent imperdiet mi sed diam consequat convallis. In eget lectus varius, commodo tortor quis, accumsan ante. Cras et massa eu lacus auctor pretium. Aliquam eu tincidunt mi, pharetra auctor ante. Maecenas in ex viverra, porta nisl sed, dictum ante. Sed vitae velit rhoncus, finibus leo accumsan, eleifend turpis. Nulla facilisi. Duis a erat dui. Nulla dignissim felis non massa mattis ornare.\n\nSed auctor fermentum ligula sed gravida. Pellentesque euismod mauris eget lorem maximus, nec consequat ex lobortis. Curabitur vel sodales purus, eu mattis dolor. Quisque pharetra ipsum vel felis eleifend laoreet. Maecenas neque lorem, cursus mattis felis ut, volutpat consectetur urna. Nulla sit amet sem sit amet urna faucibus aliquam. Mauris sit amet rhoncus lorem, in placerat tellus. Proin viverra efficitur maximus. Praesent hendrerit leo at bibendum imperdiet. Ut massa justo, facilisis eget ex non, gravida elementum nunc. Praesent finibus erat orci, at viverra lorem auctor et. In at enim malesuada dui ultricies viverra. Nam interdum dui lectus.\n\nMorbi at est posuere, lacinia odio id, malesuada urna. Mauris ac condimentum turpis. Nunc vel luctus eros. Proin ac metus in augue interdum gravida at in purus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. In elementum commodo massa, ut ultrices odio porta sed. Maecenas vulputate porta finibus. Aenean venenatis facilisis luctus.",
+  "@loremParagraph": {
+    "description": "Long lorem paragraph used in content preview blocks."
+  }
 }

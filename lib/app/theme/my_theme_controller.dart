@@ -50,10 +50,10 @@ class MyThemeController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setCustomSeedColor(Color color) {
+  void setCustomPrimarySeedColor(Color color) {
     final next = _config.copyWith(
       palette: MyThemePalette.custom,
-      customSeedColor: color,
+      customPrimarySeedColor: color,
     );
 
     if (next == _config) {
@@ -62,6 +62,39 @@ class MyThemeController extends ChangeNotifier {
 
     _config = next;
     notifyListeners();
+  }
+
+  void setCustomSecondarySeedColor(Color color) {
+    final next = _config.copyWith(
+      palette: MyThemePalette.custom,
+      customSecondarySeedColor: color,
+    );
+
+    if (next == _config) {
+      return;
+    }
+
+    _config = next;
+    notifyListeners();
+  }
+
+  void setCustomTertiarySeedColor(Color color) {
+    final next = _config.copyWith(
+      palette: MyThemePalette.custom,
+      customTertiarySeedColor: color,
+    );
+
+    if (next == _config) {
+      return;
+    }
+
+    _config = next;
+    notifyListeners();
+  }
+
+  // Backward-compatible alias for previous single-seed API.
+  void setCustomSeedColor(Color color) {
+    setCustomPrimarySeedColor(color);
   }
 
   ThemeMode get themeMode => _config.themeMode;

@@ -221,6 +221,24 @@ abstract class AppLocalizations {
   /// **'Choose a custom color'**
   String get chooseCustomColor;
 
+  /// No description provided for @primarySeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary color'**
+  String get primarySeed;
+
+  /// No description provided for @secondarySeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary color'**
+  String get secondarySeed;
+
+  /// No description provided for @tertiarySeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Tertiary color'**
+  String get tertiarySeed;
+
   /// No description provided for @typography.
   ///
   /// In en, this message translates to:
@@ -245,6 +263,18 @@ abstract class AppLocalizations {
   /// **'Preview'**
   String get preview;
 
+  /// No description provided for @previewTitleOnSurfaceContainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Title (onSurface text on Surface Container)'**
+  String get previewTitleOnSurfaceContainer;
+
+  /// No description provided for @previewTitleOnSurface.
+  ///
+  /// In en, this message translates to:
+  /// **'Title (onSurface text on Surface)'**
+  String get previewTitleOnSurface;
+
   /// No description provided for @title.
   ///
   /// In en, this message translates to:
@@ -262,6 +292,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Primary'**
   String get primary;
+
+  /// No description provided for @secondary.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary'**
+  String get secondary;
+
+  /// No description provided for @tertiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Tertiary'**
+  String get tertiary;
 
   /// No description provided for @outlined.
   ///

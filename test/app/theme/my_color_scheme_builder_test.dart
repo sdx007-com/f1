@@ -22,21 +22,28 @@ void main() {
       expect(scheme.brightness, Brightness.dark);
     });
 
-    test('custom palette uses customSeedColor', () {
-      const customSeed = Color(0xFF4CAF50);
+    test('custom palette composes primary secondary and tertiary families', () {
+      const primarySeed = Color(0xFF4CAF50);
+      const secondarySeed = Color(0xFF2196F3);
+      const tertiarySeed = Color(0xFFFF9800);
 
       const config = MyThemeConfig(
         palette: MyThemePalette.custom,
-        customSeedColor: customSeed,
+        customPrimarySeedColor: primarySeed,
+        customSecondarySeedColor: secondarySeed,
+        customTertiarySeedColor: tertiarySeed,
       );
 
       final scheme = MyColorSchemeBuilder.build(config, Brightness.light);
 
-      final expected = ColorScheme.fromSeed(seedColor: customSeed);
+      final expectedPrimary = ColorScheme.fromSeed(seedColor: primarySeed);
+      final expectedSecondary = ColorScheme.fromSeed(seedColor: secondarySeed);
+      final expectedTertiary = ColorScheme.fromSeed(seedColor: tertiarySeed);
 
       expect(scheme.brightness, Brightness.light);
-      expect(scheme.primary, expected.primary);
-      expect(scheme.secondary, expected.secondary);
+      expect(scheme.primary, expectedPrimary.primary);
+      expect(scheme.secondary, expectedSecondary.secondary);
+      expect(scheme.tertiary, expectedTertiary.tertiary);
     });
   });
 }

@@ -6,6 +6,7 @@ import '../../app/theme/my_theme_palette.dart';
 import '../../app/theme/my_theme_typography.dart';
 import '../../core/di/app_scope.dart';
 import '../../core/l10n/l10n.dart';
+import '../../shared/widgets/graphic_charter_theme_preview/graphic_charter_theme.dart';
 
 class ThemeSettingsPage extends StatefulWidget {
   const ThemeSettingsPage({super.key});
@@ -15,11 +16,14 @@ class ThemeSettingsPage extends StatefulWidget {
 }
 
 class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
-  Future<void> _pickCustomColor(BuildContext context) async {
-    final controller = AppScope.of(context).themeController;
+  Future<void> _pickCustomColor(
+    BuildContext context, {
+    required Color initialColor,
+    required ValueChanged<Color> onColorSelected,
+  }) async {
     final l10n = context.l10n;
 
-    Color picked = controller.config.customSeedColor;
+    Color picked = initialColor;
 
     final result =
         await ColorPicker(
@@ -51,8 +55,67 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
         );
 
     if (result == true) {
-      controller.setCustomSeedColor(picked);
+      onColorSelected(picked);
     }
+  }
+
+  Widget _buildSeedButton(
+    BuildContext context, {
+    required Color backgroundColor,
+    required Color foregroundColor,
+    required String label,
+    required Color initialColor,
+    required ValueChanged<Color> onColorSelected,
+  }) {
+    return FilledButton.icon(
+      onPressed: () => _pickCustomColor(
+        context,
+        initialColor: initialColor,
+        onColorSelected: onColorSelected,
+      ),
+      style: FilledButton.styleFrom(
+        backgroundColor: backgroundColor,
+        foregroundColor: foregroundColor,
+      ),
+      icon: const Icon(Icons.colorize),
+      label: Text(label, overflow: TextOverflow.ellipsis),
+    );
+  }
+
+  Widget _buildPreviewContent(
+    BuildContext context,
+    ColorScheme colorScheme, {
+    required String title,
+  }) {
+    final l10n = context.l10n;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 8),
+        Text(l10n.previewDescription),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            FilledButton(onPressed: () {}, child: Text(l10n.primary)),
+            FilledButton.tonal(onPressed: () {}, child: Text(l10n.secondary)),
+            FilledButton(
+              onPressed: () {},
+              style: FilledButton.styleFrom(
+                backgroundColor: colorScheme.tertiary,
+                foregroundColor: colorScheme.onTertiary,
+              ),
+              child: Text(l10n.tertiary),
+            ),
+            OutlinedButton(onPressed: () {}, child: Text(l10n.outlined)),
+            TextButton(onPressed: () {}, child: Text(l10n.textButton)),
+          ],
+        ),
+      ],
+    );
   }
 
   @override
@@ -64,6 +127,7 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
       animation: controller,
       builder: (_, _) {
         final config = controller.config;
+        final colorScheme = Theme.of(context).colorScheme;
 
         return Scaffold(
           appBar: AppBar(title: Text(l10n.themeSettings)),
@@ -126,10 +190,41 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
               ),
               const SizedBox(height: 12),
 
-              FilledButton.icon(
-                onPressed: () => _pickCustomColor(context),
-                icon: const Icon(Icons.colorize),
-                label: Text(l10n.chooseCustomColor),
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildSeedButton(
+                      context,
+                      backgroundColor: colorScheme.primary,
+                      foregroundColor: colorScheme.onPrimary,
+                      label: l10n.primarySeed,
+                      initialColor: config.customPrimarySeedColor,
+                      onColorSelected: controller.setCustomPrimarySeedColor,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _buildSeedButton(
+                      context,
+                      backgroundColor: colorScheme.secondary,
+                      foregroundColor: colorScheme.onSecondary,
+                      label: l10n.secondarySeed,
+                      initialColor: config.customSecondarySeedColor,
+                      onColorSelected: controller.setCustomSecondarySeedColor,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _buildSeedButton(
+                      context,
+                      backgroundColor: colorScheme.tertiary,
+                      foregroundColor: colorScheme.onTertiary,
+                      label: l10n.tertiarySeed,
+                      initialColor: config.customTertiarySeedColor,
+                      onColorSelected: controller.setCustomTertiarySeedColor,
+                    ),
+                  ),
+                ],
               ),
 
               const SizedBox(height: 24),
@@ -167,37 +262,25 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.title,
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 8),
-                      Text(l10n.previewDescription),
-                      const SizedBox(height: 12),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          FilledButton(
-                            onPressed: () {},
-                            child: Text(l10n.primary),
-                          ),
-                          OutlinedButton(
-                            onPressed: () {},
-                            child: Text(l10n.outlined),
-                          ),
-                          TextButton(
-                            onPressed: () {},
-                            child: Text(l10n.textButton),
-                          ),
-                        ],
-                      ),
-                    ],
+                  child: _buildPreviewContent(
+                    context,
+                    colorScheme,
+                    title: l10n.previewTitleOnSurfaceContainer,
                   ),
                 ),
+              ),
+
+              const SizedBox(height: 16),
+
+              _buildPreviewContent(
+                context,
+                colorScheme,
+                title: l10n.previewTitleOnSurface,
+              ),
+              const SizedBox(height: 24),
+              GraphicCharterThemePreview(
+                lightScheme: controller.lightTheme.colorScheme,
+                darkScheme: controller.darkTheme.colorScheme,
               ),
             ],
           ),

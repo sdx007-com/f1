@@ -10,13 +10,17 @@ class MyThemeConfig {
     this.mode = MyThemeModeSetting.system,
     this.palette = MyThemePalette.material,
     this.typography = MyThemeTypography.defaultMaterial,
-    this.customSeedColor = Colors.blue,
+    this.customPrimarySeedColor = Colors.blue,
+    this.customSecondarySeedColor = Colors.teal,
+    this.customTertiarySeedColor = Colors.deepPurple,
   });
 
   final MyThemeModeSetting mode;
   final MyThemePalette palette;
   final MyThemeTypography typography;
-  final Color customSeedColor;
+  final Color customPrimarySeedColor;
+  final Color customSecondarySeedColor;
+  final Color customTertiarySeedColor;
 
   ThemeMode get themeMode {
     switch (mode) {
@@ -35,13 +39,20 @@ class MyThemeConfig {
     MyThemeModeSetting? mode,
     MyThemePalette? palette,
     MyThemeTypography? typography,
-    Color? customSeedColor,
+    Color? customPrimarySeedColor,
+    Color? customSecondarySeedColor,
+    Color? customTertiarySeedColor,
   }) {
     return MyThemeConfig(
       mode: mode ?? this.mode,
       palette: palette ?? this.palette,
       typography: typography ?? this.typography,
-      customSeedColor: customSeedColor ?? this.customSeedColor,
+      customPrimarySeedColor:
+          customPrimarySeedColor ?? this.customPrimarySeedColor,
+      customSecondarySeedColor:
+          customSecondarySeedColor ?? this.customSecondarySeedColor,
+      customTertiarySeedColor:
+          customTertiarySeedColor ?? this.customTertiarySeedColor,
     );
   }
 
@@ -52,10 +63,21 @@ class MyThemeConfig {
             other.mode == mode &&
             other.palette == palette &&
             other.typography == typography &&
-            other.customSeedColor.toARGB32() == customSeedColor.toARGB32();
+            other.customPrimarySeedColor.toARGB32() ==
+                customPrimarySeedColor.toARGB32() &&
+            other.customSecondarySeedColor.toARGB32() ==
+                customSecondarySeedColor.toARGB32() &&
+            other.customTertiarySeedColor.toARGB32() ==
+                customTertiarySeedColor.toARGB32();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(mode, palette, typography, customSeedColor.toARGB32());
+  int get hashCode => Object.hash(
+    mode,
+    palette,
+    typography,
+    customPrimarySeedColor.toARGB32(),
+    customSecondarySeedColor.toARGB32(),
+    customTertiarySeedColor.toARGB32(),
+  );
 }

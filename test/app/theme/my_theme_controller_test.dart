@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('MyThemeController', () {
-    test('setCustomSeedColor sets palette to custom and updates seed', () {
+    test('setCustomPrimarySeedColor sets palette to custom and updates seed', () {
       final controller = MyThemeController();
       int notifyCount = 0;
 
@@ -16,10 +16,10 @@ void main() {
 
       const color = Color(0xFF123456);
 
-      controller.setCustomSeedColor(color);
+      controller.setCustomPrimarySeedColor(color);
 
       expect(controller.config.palette, MyThemePalette.custom);
-      expect(controller.config.customSeedColor, color);
+      expect(controller.config.customPrimarySeedColor, color);
       expect(notifyCount, 1);
     });
 

@@ -1,57 +1,247 @@
 {
   "@@locale": "fr",
   "appTitle": "Easy Life",
+  "@appTitle": {
+    "description": "Titre principal de l'application, affiché dans l'interface globale."
+  },
   "welcomeTitle": "Bienvenue",
+  "@welcomeTitle": {
+    "description": "Titre de bienvenue affiché sur l'écran d'accueil initial."
+  },
   "welcomeSubtitle": "Application Flutter adaptative",
+  "@welcomeSubtitle": {
+    "description": "Sous-titre de bienvenue qui décrit brièvement l'application."
+  },
   "homeTitle": "Accueil",
+  "@homeTitle": {
+    "description": "Titre de l'écran d'accueil."
+  },
   "testPageTitle": "Page de test",
+  "@testPageTitle": {
+    "description": "Titre de la page de test."
+  },
   "graphicCharterPageTitle": "Charte graphique",
+  "@graphicCharterPageTitle": {
+    "description": "Titre de la page de charte graphique."
+  },
   "navigation": "Navigation",
+  "@navigation": {
+    "description": "Libellé de section pour les éléments de navigation."
+  },
   "destinationHome": "Accueil",
+  "@destinationHome": {
+    "description": "Libellé de destination pour accéder à l'accueil."
+  },
   "destinationTestPage": "Page de test",
+  "@destinationTestPage": {
+    "description": "Libellé de destination pour accéder à la page de test."
+  },
   "destinationGraphicChart": "Charte graphique",
+  "@destinationGraphicChart": {
+    "description": "Libellé de destination pour accéder à la charte graphique."
+  },
   "themeSettings": "Parametres du theme",
+  "@themeSettings": {
+    "description": "Titre de l'écran de configuration du thème."
+  },
   "mode": "Mode",
+  "@mode": {
+    "description": "Libellé de section pour le choix du mode de thème."
+  },
   "system": "Systeme",
+  "@system": {
+    "description": "Option pour suivre le thème du système."
+  },
   "light": "Clair",
+  "@light": {
+    "description": "Option pour forcer le thème clair."
+  },
   "dark": "Sombre",
+  "@dark": {
+    "description": "Option pour forcer le thème sombre."
+  },
   "palette": "Palette",
+  "@palette": {
+    "description": "Libellé de section pour la sélection de palette de couleurs."
+  },
   "paletteMaterial": "Material",
+  "@paletteMaterial": {
+    "description": "Nom de la palette Material par défaut."
+  },
   "paletteOrange": "Orange",
+  "@paletteOrange": {
+    "description": "Nom de la palette orange prédéfinie."
+  },
   "paletteLime": "Citron vert",
+  "@paletteLime": {
+    "description": "Nom de la palette vert citron prédéfinie."
+  },
   "paletteCustom": "Personnalisee",
+  "@paletteCustom": {
+    "description": "Nom de la palette personnalisée par l'utilisateur."
+  },
   "chooseCustomColor": "Choisir une couleur personnalisee",
+  "@chooseCustomColor": {
+    "description": "Action pour ouvrir le sélecteur de couleur personnalisée."
+  },
+  "primarySeed": "Couleur primaire",
+  "@primarySeed": {
+    "description": "Libellé du bouton de sélection de la couleur seed primaire."
+  },
+  "secondarySeed": "Couleur secondaire",
+  "@secondarySeed": {
+    "description": "Libellé du bouton de sélection de la couleur seed secondaire."
+  },
+  "tertiarySeed": "Couleur tertiaire",
+  "@tertiarySeed": {
+    "description": "Libellé du bouton de sélection de la couleur seed tertiaire."
+  },
   "typography": "Typographie",
+  "@typography": {
+    "description": "Libellé de section pour la configuration typographique."
+  },
   "materialTypography": "Material",
+  "@materialTypography": {
+    "description": "Option de typographie Material par défaut."
+  },
   "frenchTouchTypography": "FrenchTouch",
-  "preview": "Apercu",
+  "@frenchTouchTypography": {
+    "description": "Option de typographie personnalisée FrenchTouch."
+  },
+  "preview": "Aperçu",
+  "@preview": {
+    "description": "Titre de section pour les aperçus visuels du thème."
+  },
+  "previewTitleOnSurfaceContainer": "Titre (texte onSurface sur Surface Container)",
+  "@previewTitleOnSurfaceContainer": {
+    "description": "Titre de démonstration affiché sur une surface de type container."
+  },
+  "previewTitleOnSurface": "Titre (texte onSurface sur Surface)",
+  "@previewTitleOnSurface": {
+    "description": "Titre de démonstration affiché directement sur la surface."
+  },
   "title": "Titre",
-  "previewDescription": "Ceci est un apercu de la typographie et des couleurs.",
+  "@title": {
+    "description": "Libellé générique de titre utilisé dans les blocs d'aperçu."
+  },
+  "previewDescription": "Ceci est un aperçu de la typographie et des couleurs.",
+  "@previewDescription": {
+    "description": "Texte descriptif affiché dans les aperçus de thème."
+  },
   "primary": "Primaire",
+  "@primary": {
+    "description": "Libellé du rôle de couleur primaire."
+  },
+  "secondary": "Secondaire",
+  "@secondary": {
+    "description": "Libellé du rôle de couleur secondaire."
+  },
+  "tertiary": "Tertiaire",
+  "@tertiary": {
+    "description": "Libellé du rôle de couleur tertiaire."
+  },
   "outlined": "Contour",
+  "@outlined": {
+    "description": "Libellé d'exemple pour le bouton Outlined."
+  },
   "textButton": "Texte",
+  "@textButton": {
+    "description": "Libellé d'exemple pour le bouton texte."
+  },
   "chooseColor": "Choisir une couleur",
+  "@chooseColor": {
+    "description": "Titre du dialogue de sélection de couleur."
+  },
   "wheel": "Roue",
+  "@wheel": {
+    "description": "Libellé de l'onglet roue dans le sélecteur de couleur."
+  },
   "language": "Langue",
+  "@language": {
+    "description": "Libellé de section pour le choix de langue."
+  },
   "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Libellé de la langue anglaise."
+  },
   "languageFrench": "Français",
+  "@languageFrench": {
+    "description": "Libellé de la langue française."
+  },
   "languageFlagEnglish": "🇬🇧",
+  "@languageFlagEnglish": {
+    "description": "Emoji drapeau utilisé pour représenter l'anglais."
+  },
   "languageFlagFrench": "🇫🇷",
+  "@languageFlagFrench": {
+    "description": "Emoji drapeau utilisé pour représenter le français."
+  },
   "headings": "Titres",
+  "@headings": {
+    "description": "Titre de section pour l'aperçu des styles de titres."
+  },
   "displayLarge": "Affichage grand",
+  "@displayLarge": {
+    "description": "Libellé de spécimen typographique Display Large."
+  },
   "displayMedium": "Affichage moyen",
+  "@displayMedium": {
+    "description": "Libellé de spécimen typographique Display Medium."
+  },
   "headlineLarge": "En-tete grand",
+  "@headlineLarge": {
+    "description": "Libellé de spécimen typographique Headline Large."
+  },
   "headlineMedium": "En-tete moyen",
+  "@headlineMedium": {
+    "description": "Libellé de spécimen typographique Headline Medium."
+  },
   "titleLarge": "Grand titre",
+  "@titleLarge": {
+    "description": "Libellé de spécimen typographique Title Large."
+  },
   "bodyLarge": "Corps grand",
+  "@bodyLarge": {
+    "description": "Libellé de spécimen typographique Body Large."
+  },
   "spacing": "Espacements",
+  "@spacing": {
+    "description": "Titre de section pour l'aperçu des espacements."
+  },
   "spacingValues": "Espacements: 4 / 8 / 12 / 16 / 24",
+  "@spacingValues": {
+    "description": "Texte listant les valeurs d'espacement de référence."
+  },
   "elements": "Elements",
+  "@elements": {
+    "description": "Titre de section pour l'aperçu des composants d'interface."
+  },
   "inputField": "Champ de saisie",
+  "@inputField": {
+    "description": "Libellé de champ de saisie dans l'aperçu."
+  },
   "inputHint": "Lorem ipsum",
+  "@inputHint": {
+    "description": "Texte d'exemple affiché en hint dans le champ de saisie."
+  },
   "cardTitle": "Titre de carte",
+  "@cardTitle": {
+    "description": "Titre d'exemple affiché dans une carte de démonstration."
+  },
   "listTileTitle": "ListTile",
+  "@listTileTitle": {
+    "description": "Titre d'exemple affiché dans un ListTile."
+  },
   "loremWord": "Lorem ipsum",
+  "@loremWord": {
+    "description": "Mot de démonstration utilisé pour les aperçus de texte."
+  },
   "loremShort": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-  "loremParagraph": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent imperdiet mi sed diam consequat convallis. In eget lectus varius, commodo tortor quis, accumsan ante. Cras et massa eu lacus auctor pretium. Aliquam eu tincidunt mi, pharetra auctor ante. Maecenas in ex viverra, porta nisl sed, dictum ante. Sed vitae velit rhoncus, finibus leo accumsan, eleifend turpis. Nulla facilisi. Duis a erat dui. Nulla dignissim felis non massa mattis ornare.\n\nSed auctor fermentum ligula sed gravida. Pellentesque euismod mauris eget lorem maximus, nec consequat ex lobortis. Curabitur vel sodales purus, eu mattis dolor. Quisque pharetra ipsum vel felis eleifend laoreet. Maecenas neque lorem, cursus mattis felis ut, volutpat consectetur urna. Nulla sit amet sem sit amet urna faucibus aliquam. Mauris sit amet rhoncus lorem, in placerat tellus. Proin viverra efficitur maximus. Praesent hendrerit leo at bibendum imperdiet. Ut massa justo, facilisis eget ex non, gravida elementum nunc. Praesent finibus erat orci, at viverra lorem auctor et. In at enim malesuada dui ultricies viverra. Nam interdum dui lectus.\n\nMorbi at est posuere, lacinia odio id, malesuada urna. Mauris ac condimentum turpis. Nunc vel luctus eros. Proin ac metus in augue interdum gravida at in purus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. In elementum commodo massa, ut ultrices odio porta sed. Maecenas vulputate porta finibus. Aenean venenatis facilisis luctus."
+  "@loremShort": {
+    "description": "Phrase courte de démonstration pour les aperçus."
+  },
+  "loremParagraph": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent imperdiet mi sed diam consequat convallis. In eget lectus varius, commodo tortor quis, accumsan ante. Cras et massa eu lacus auctor pretium. Aliquam eu tincidunt mi, pharetra auctor ante. Maecenas in ex viverra, porta nisl sed, dictum ante. Sed vitae velit rhoncus, finibus leo accumsan, eleifend turpis. Nulla facilisi. Duis a erat dui. Nulla dignissim felis non massa mattis ornare.\n\nSed auctor fermentum ligula sed gravida. Pellentesque euismod mauris eget lorem maximus, nec consequat ex lobortis. Curabitur vel sodales purus, eu mattis dolor. Quisque pharetra ipsum vel felis eleifend laoreet. Maecenas neque lorem, cursus mattis felis ut, volutpat consectetur urna. Nulla sit amet sem sit amet urna faucibus aliquam. Mauris sit amet rhoncus lorem, in placerat tellus. Proin viverra efficitur maximus. Praesent hendrerit leo at bibendum imperdiet. Ut massa justo, facilisis eget ex non, gravida elementum nunc. Praesent finibus erat orci, at viverra lorem auctor et. In at enim malesuada dui ultricies viverra. Nam interdum dui lectus.\n\nMorbi at est posuere, lacinia odio id, malesuada urna. Mauris ac condimentum turpis. Nunc vel luctus eros. Proin ac metus in augue interdum gravida at in purus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. In elementum commodo massa, ut ultrices odio porta sed. Maecenas vulputate porta finibus. Aenean venenatis facilisis luctus.",
+  "@loremParagraph": {
+    "description": "Paragraphe long de démonstration pour les aperçus de contenu."
+  }
 }
