@@ -1,19 +1,41 @@
 import 'package:flutter/material.dart';
 
-import '../../core/l10n/l10n.dart';
+import '../l10n/feature_test_localizations.dart';
 
-class MyGraphicCharterPreview extends StatelessWidget {
-  const MyGraphicCharterPreview({super.key});
+class FeatureTestGraphicCharterPage extends StatelessWidget {
+  const FeatureTestGraphicCharterPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              context.featureTestL10n.graphicCharterPageTitle,
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+          ),
+        ),
+        const Expanded(child: _FeatureTestGraphicCharterPreview()),
+      ],
+    );
+  }
+}
+
+class _FeatureTestGraphicCharterPreview extends StatelessWidget {
+  const _FeatureTestGraphicCharterPreview();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.featureTestL10n;
 
     return ListView(
       padding: const EdgeInsets.only(bottom: 24),
       children: [
         _sectionTitle(context, l10n.headings),
-
         _textSample(
           context,
           l10n.displayLarge,
@@ -50,9 +72,7 @@ class MyGraphicCharterPreview extends StatelessWidget {
           Theme.of(context).textTheme.bodyLarge,
         ),
         _spacer(24),
-
         _sectionTitle(context, l10n.spacing),
-
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(
@@ -67,11 +87,8 @@ class MyGraphicCharterPreview extends StatelessWidget {
             ],
           ),
         ),
-
         _spacer(24),
-
         _sectionTitle(context, l10n.elements),
-
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(
@@ -86,9 +103,7 @@ class MyGraphicCharterPreview extends StatelessWidget {
                   TextButton(onPressed: () {}, child: Text(l10n.textButton)),
                 ],
               ),
-
               _spacer(16),
-
               TextField(
                 decoration: InputDecoration(
                   border: const OutlineInputBorder(),
@@ -96,9 +111,7 @@ class MyGraphicCharterPreview extends StatelessWidget {
                   hintText: l10n.inputHint,
                 ),
               ),
-
               _spacer(16),
-
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -115,9 +128,7 @@ class MyGraphicCharterPreview extends StatelessWidget {
                   ),
                 ),
               ),
-
               _spacer(16),
-
               ListTile(
                 leading: const Icon(Icons.info_outline),
                 title: Text(
@@ -150,7 +161,7 @@ class MyGraphicCharterPreview extends StatelessWidget {
         children: [
           Text(label, style: Theme.of(context).textTheme.labelLarge),
           _spacer(4),
-          Text(context.l10n.loremWord, style: style),
+          Text(context.featureTestL10n.loremWord, style: style),
         ],
       ),
     );
