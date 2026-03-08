@@ -5,7 +5,7 @@ environment:
   sdk: ^3.11.0
 
 workspace:
-  - apps/easy_life_app
+  - apps/easy_life
   - packages/feature_test
   - packages/shared_ui
 
