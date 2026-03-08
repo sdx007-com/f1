@@ -6,22 +6,25 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('MyThemeController', () {
-    test('setCustomPrimarySeedColor sets palette to custom and updates seed', () {
-      final controller = MyThemeController();
-      int notifyCount = 0;
+    test(
+      'setCustomPrimarySeedColor sets palette to custom and updates seed',
+      () {
+        final controller = MyThemeController();
+        int notifyCount = 0;
 
-      controller.addListener(() {
-        notifyCount += 1;
-      });
+        controller.addListener(() {
+          notifyCount += 1;
+        });
 
-      const color = Color(0xFF123456);
+        const color = Color(0xFF123456);
 
-      controller.setCustomPrimarySeedColor(color);
+        controller.setCustomPrimarySeedColor(color);
 
-      expect(controller.config.palette, MyThemePalette.custom);
-      expect(controller.config.customPrimarySeedColor, color);
-      expect(notifyCount, 1);
-    });
+        expect(controller.config.palette, MyThemePalette.custom);
+        expect(controller.config.customPrimarySeedColor, color);
+        expect(notifyCount, 1);
+      },
+    );
 
     test('setMode does not notify when value is unchanged', () {
       final controller = MyThemeController();

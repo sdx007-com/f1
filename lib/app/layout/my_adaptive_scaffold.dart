@@ -2,22 +2,22 @@ import 'package:flutter/material.dart';
 
 import '../../core/l10n/l10n.dart';
 import '../../shared/widgets/header/my_app_header.dart';
-import '../navigation/my_app_destination.dart';
+import '../modules/my_feature_module.dart';
 import 'my_window_size_class.dart';
 
 class MyAdaptiveScaffold extends StatefulWidget {
   const MyAdaptiveScaffold({
     required this.dashboardPage,
     required this.isDashboardVisible,
-    required this.pages,
+    required this.modules,
     required this.index,
     required this.onNavigation,
     super.key,
-  });
+  }) : assert(modules.length > 0, 'At least one feature module is required.');
 
   final Widget dashboardPage;
   final bool isDashboardVisible;
-  final List<Widget> pages;
+  final List<MyFeatureModule> modules;
   final int index;
   final ValueChanged<int> onNavigation;
 
@@ -49,27 +49,30 @@ class _MyAdaptiveScaffoldState extends State<MyAdaptiveScaffold> {
       return widget.dashboardPage;
     }
 
-    return IndexedStack(index: widget.index, children: widget.pages);
+    return IndexedStack(
+      index: widget.index,
+      children: [for (final module in widget.modules) module.page],
+    );
   }
 
   List<NavigationDestination> _destinations(BuildContext context) {
     return [
-      for (final destination in MyAppDestination.values)
+      for (final module in widget.modules)
         NavigationDestination(
-          icon: Icon(destination.iconOutlined),
-          selectedIcon: Icon(destination.iconFilled),
-          label: destination.label(context),
+          icon: Icon(module.iconOutlined),
+          selectedIcon: Icon(module.iconFilled),
+          label: module.navigationLabel(context),
         ),
     ];
   }
 
   List<NavigationRailDestination> _railDestinations(BuildContext context) {
     return [
-      for (final destination in MyAppDestination.values)
+      for (final module in widget.modules)
         NavigationRailDestination(
-          icon: Icon(destination.iconOutlined),
-          selectedIcon: Icon(destination.iconFilled),
-          label: Text(destination.label(context)),
+          icon: Icon(module.iconOutlined),
+          selectedIcon: Icon(module.iconFilled),
+          label: Text(module.navigationLabel(context)),
         ),
     ];
   }
@@ -89,14 +92,14 @@ class _MyAdaptiveScaffoldState extends State<MyAdaptiveScaffold> {
             children: [
               ListTile(title: Text(context.l10n.navigation)),
 
-              for (final destination in MyAppDestination.values)
+              for (var i = 0; i < widget.modules.length; i++)
                 ListTile(
-                  selected: destination.index == widget.index,
-                  leading: Icon(destination.iconOutlined),
-                  title: Text(destination.label(context)),
+                  selected: i == widget.index,
+                  leading: Icon(widget.modules[i].iconOutlined),
+                  title: Text(widget.modules[i].navigationLabel(context)),
                   onTap: () {
                     Navigator.of(context).pop();
-                    widget.onNavigation(destination.index);
+                    widget.onNavigation(i);
                   },
                 ),
             ],

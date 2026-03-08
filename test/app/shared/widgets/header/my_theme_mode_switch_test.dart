@@ -12,9 +12,7 @@ void main() {
       MaterialApp(
         home: MediaQuery(
           data: const MediaQueryData(platformBrightness: Brightness.dark),
-          child: Scaffold(
-            body: MyThemeModeSwitch(controller: controller),
-          ),
+          child: Scaffold(body: MyThemeModeSwitch(controller: controller)),
         ),
       ),
     );
@@ -31,9 +29,7 @@ void main() {
       MaterialApp(
         home: MediaQuery(
           data: const MediaQueryData(),
-          child: Scaffold(
-            body: MyThemeModeSwitch(controller: controller),
-          ),
+          child: Scaffold(body: MyThemeModeSwitch(controller: controller)),
         ),
       ),
     );
@@ -50,9 +46,7 @@ void main() {
       MaterialApp(
         home: MediaQuery(
           data: const MediaQueryData(),
-          child: Scaffold(
-            body: MyThemeModeSwitch(controller: controller),
-          ),
+          child: Scaffold(body: MyThemeModeSwitch(controller: controller)),
         ),
       ),
     );
@@ -70,15 +64,11 @@ void main() {
     controller.setMode(MyThemeModeSetting.dark);
 
     await tester.pumpWidget(
-      const MaterialApp(
-        home: Scaffold(body: SizedBox.shrink()),
-      ),
+      const MaterialApp(home: Scaffold(body: SizedBox.shrink())),
     );
     await tester.pumpWidget(
       MaterialApp(
-        home: Scaffold(
-          body: MyThemeModeSwitch(controller: controller),
-        ),
+        home: Scaffold(body: MyThemeModeSwitch(controller: controller)),
       ),
     );
 

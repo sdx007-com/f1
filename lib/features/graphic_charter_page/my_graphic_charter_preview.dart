@@ -81,14 +81,8 @@ class MyGraphicCharterPreview extends StatelessWidget {
                 spacing: 12,
                 runSpacing: 12,
                 children: [
-                  FilledButton(
-                    onPressed: () {},
-                    child: Text(l10n.primary),
-                  ),
-                  OutlinedButton(
-                    onPressed: () {},
-                    child: Text(l10n.outlined),
-                  ),
+                  FilledButton(onPressed: () {}, child: Text(l10n.primary)),
+                  OutlinedButton(onPressed: () {}, child: Text(l10n.outlined)),
                   TextButton(onPressed: () {}, child: Text(l10n.textButton)),
                 ],
               ),

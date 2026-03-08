@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 
 class MyLocaleController extends ChangeNotifier {
-  static const List<Locale> supportedLocales = [
-    Locale('en'),
-    Locale('fr'),
-  ];
+  static const List<Locale> supportedLocales = [Locale('en'), Locale('fr')];
 
   Locale? _locale;
 

@@ -169,28 +169,29 @@ class GraphicCharterThemePreview extends StatelessWidget {
                   onPressed: () {
                     unawaited(
                       showDialog<void>(
-                      context: context,
-                      builder: (dialogContext) {
-                        return AlertDialog(
-                          title: const Text('Dialog Example'),
-                          content: const Text(
-                            'Hover or long-press the info icon to preview tooltip.',
-                          ),
-                          actions: [
-                            Tooltip(
-                              message: 'This tooltip is inside the dialog',
-                              child: IconButton(
-                                onPressed: () {},
-                                icon: const Icon(Icons.info_outline),
+                        context: context,
+                        builder: (dialogContext) {
+                          return AlertDialog(
+                            title: const Text('Dialog Example'),
+                            content: const Text(
+                              'Hover or long-press the info icon to preview tooltip.',
+                            ),
+                            actions: [
+                              Tooltip(
+                                message: 'This tooltip is inside the dialog',
+                                child: IconButton(
+                                  onPressed: () {},
+                                  icon: const Icon(Icons.info_outline),
+                                ),
                               ),
-                            ),
-                            TextButton(
-                              onPressed: () => Navigator.of(dialogContext).pop(),
-                              child: const Text('Close'),
-                            ),
-                          ],
-                        );
-                      },
+                              TextButton(
+                                onPressed: () =>
+                                    Navigator.of(dialogContext).pop(),
+                                child: const Text('Close'),
+                              ),
+                            ],
+                          );
+                        },
                       ),
                     );
                   },
@@ -318,22 +319,25 @@ class GraphicCharterThemePreview extends StatelessWidget {
         'Neutral99',
         'Neutral100',
       ]),
-      _TonalRow('Neutral Variant', lightScheme.surfaceContainerHighest,
-          const <String>[
-        'NeutralVariant0',
-        'NeutralVariant10',
-        'NeutralVariant20',
-        'NeutralVariant30',
-        'NeutralVariant40',
-        'NeutralVariant50',
-        'NeutralVariant60',
-        'NeutralVariant70',
-        'NeutralVariant80',
-        'NeutralVariant90',
-        'NeutralVariant95',
-        'NeutralVariant99',
-        'NeutralVariant100',
-      ]),
+      _TonalRow(
+        'Neutral Variant',
+        lightScheme.surfaceContainerHighest,
+        const <String>[
+          'NeutralVariant0',
+          'NeutralVariant10',
+          'NeutralVariant20',
+          'NeutralVariant30',
+          'NeutralVariant40',
+          'NeutralVariant50',
+          'NeutralVariant60',
+          'NeutralVariant70',
+          'NeutralVariant80',
+          'NeutralVariant90',
+          'NeutralVariant95',
+          'NeutralVariant99',
+          'NeutralVariant100',
+        ],
+      ),
     ];
 
     return LayoutBuilder(
@@ -575,60 +579,20 @@ class GraphicCharterThemePreview extends StatelessWidget {
 
     final lightRows = <_SurfaceGridRow>[
       const _SurfaceGridRow(0, 'Surface', ''),
-      const _SurfaceGridRow(
-        1,
-        'Surface at +1',
-        '+ 5% Primary',
-      ),
-      const _SurfaceGridRow(
-        2,
-        'Surface at +2',
-        '+ 8% Primary',
-      ),
-      const _SurfaceGridRow(
-        3,
-        'Surface at +3',
-        '+ 11% Primary',
-      ),
-      const _SurfaceGridRow(
-        4,
-        'Surface at +4',
-        '+ 12% Primary',
-      ),
-      const _SurfaceGridRow(
-        5,
-        'Surface at +5',
-        '+ 14% Primary',
-      ),
+      const _SurfaceGridRow(1, 'Surface at +1', '+ 5% Primary'),
+      const _SurfaceGridRow(2, 'Surface at +2', '+ 8% Primary'),
+      const _SurfaceGridRow(3, 'Surface at +3', '+ 11% Primary'),
+      const _SurfaceGridRow(4, 'Surface at +4', '+ 12% Primary'),
+      const _SurfaceGridRow(5, 'Surface at +5', '+ 14% Primary'),
     ];
 
     final darkRows = <_SurfaceGridRow>[
       const _SurfaceGridRow(0, 'Surface', ''),
-      const _SurfaceGridRow(
-        1,
-        'Surface at +1',
-        '+ 5% Primary',
-      ),
-      const _SurfaceGridRow(
-        2,
-        'Surface at +2',
-        '+ 8% Primary',
-      ),
-      const _SurfaceGridRow(
-        3,
-        'Surface at +3',
-        '+ 11% Primary',
-      ),
-      const _SurfaceGridRow(
-        4,
-        'Surface at +4',
-        '+ 12% Primary',
-      ),
-      const _SurfaceGridRow(
-        5,
-        'Surface at +5',
-        '+ 14% Primary',
-      ),
+      const _SurfaceGridRow(1, 'Surface at +1', '+ 5% Primary'),
+      const _SurfaceGridRow(2, 'Surface at +2', '+ 8% Primary'),
+      const _SurfaceGridRow(3, 'Surface at +3', '+ 11% Primary'),
+      const _SurfaceGridRow(4, 'Surface at +4', '+ 12% Primary'),
+      const _SurfaceGridRow(5, 'Surface at +5', '+ 14% Primary'),
     ];
 
     final borderColor = Theme.of(context).colorScheme.outlineVariant;
@@ -883,7 +847,6 @@ class GraphicCharterThemePreview extends StatelessWidget {
       scheme.surface,
     );
   }
-
 }
 
 class _TonalRow {
@@ -907,11 +870,7 @@ class _TokenRow {
 }
 
 class _SurfaceGridRow {
-  const _SurfaceGridRow(
-    this.elevationLevel,
-    this.topLeft,
-    this.bottomRight,
-  );
+  const _SurfaceGridRow(this.elevationLevel, this.topLeft, this.bottomRight);
   final int elevationLevel;
   final String topLeft;
   final String bottomRight;

@@ -1,5 +1,6 @@
 import 'package:easy_life/app/layout/my_adaptive_scaffold.dart';
 import 'package:easy_life/app/locale/my_locale_controller.dart';
+import 'package:easy_life/app/modules/my_feature_module.dart';
 import 'package:easy_life/core/di/app_scope.dart';
 import 'package:easy_life/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -99,6 +100,23 @@ class _Host extends StatefulWidget {
 }
 
 class _HostState extends State<_Host> {
+  static final List<MyFeatureModule> _modules = [
+    MyFeatureModule(
+      id: 'page1',
+      navigationLabel: (_) => 'Test page',
+      iconOutlined: Icons.looks_one_outlined,
+      iconFilled: Icons.looks_one,
+      page: const Center(child: Text('page1')),
+    ),
+    MyFeatureModule(
+      id: 'page2',
+      navigationLabel: (_) => 'Graphic Chart',
+      iconOutlined: Icons.looks_two_outlined,
+      iconFilled: Icons.looks_two,
+      page: const Center(child: Text('page2')),
+    ),
+  ];
+
   int index = 0;
   bool isDashboardVisible = true;
 
@@ -108,10 +126,7 @@ class _HostState extends State<_Host> {
       dashboardPage: const Center(child: Text('home')),
       isDashboardVisible: isDashboardVisible,
       index: index,
-      pages: const [
-        Center(child: Text('page1')),
-        Center(child: Text('page2')),
-      ],
+      modules: _modules,
       onNavigation: (i) {
         setState(() {
           index = i;

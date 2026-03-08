@@ -76,12 +76,16 @@ class MyAccountMenuButton extends StatelessWidget {
                             DropdownMenuEntry<String>(
                               value: 'en',
                               label: context.l10n.languageEnglish,
-                              leadingIcon: Text(context.l10n.languageFlagEnglish),
+                              leadingIcon: Text(
+                                context.l10n.languageFlagEnglish,
+                              ),
                             ),
                             DropdownMenuEntry<String>(
                               value: 'fr',
                               label: context.l10n.languageFrench,
-                              leadingIcon: Text(context.l10n.languageFlagFrench),
+                              leadingIcon: Text(
+                                context.l10n.languageFlagFrench,
+                              ),
                             ),
                           ],
                           onSelected: (value) {

@@ -14,10 +14,7 @@ class HomePage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.only(bottom: 24),
       children: [
-        MyHeroSection(
-          title: l10n.welcomeTitle,
-          subtitle: l10n.welcomeSubtitle,
-        ),
+        MyHeroSection(title: l10n.welcomeTitle, subtitle: l10n.welcomeSubtitle),
 
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
