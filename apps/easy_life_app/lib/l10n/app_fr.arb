@@ -16,14 +16,6 @@
   "@homeTitle": {
     "description": "Titre de l'écran d'accueil."
   },
-  "testPageTitle": "Page de test",
-  "@testPageTitle": {
-    "description": "Titre de la page de test."
-  },
-  "graphicCharterPageTitle": "Charte graphique",
-  "@graphicCharterPageTitle": {
-    "description": "Titre de la page de charte graphique."
-  },
   "navigation": "Navigation",
   "@navigation": {
     "description": "Libellé de section pour les éléments de navigation."
@@ -31,14 +23,6 @@
   "destinationHome": "Accueil",
   "@destinationHome": {
     "description": "Libellé de destination pour accéder à l'accueil."
-  },
-  "destinationTestPage": "Page de test",
-  "@destinationTestPage": {
-    "description": "Libellé de destination pour accéder à la page de test."
-  },
-  "destinationGraphicChart": "Charte graphique",
-  "@destinationGraphicChart": {
-    "description": "Libellé de destination pour accéder à la charte graphique."
   },
   "themeSettings": "Parametres du theme",
   "@themeSettings": {
@@ -175,70 +159,6 @@
   "languageFlagFrench": "🇫🇷",
   "@languageFlagFrench": {
     "description": "Emoji drapeau utilisé pour représenter le français."
-  },
-  "headings": "Titres",
-  "@headings": {
-    "description": "Titre de section pour l'aperçu des styles de titres."
-  },
-  "displayLarge": "Affichage grand",
-  "@displayLarge": {
-    "description": "Libellé de spécimen typographique Display Large."
-  },
-  "displayMedium": "Affichage moyen",
-  "@displayMedium": {
-    "description": "Libellé de spécimen typographique Display Medium."
-  },
-  "headlineLarge": "En-tete grand",
-  "@headlineLarge": {
-    "description": "Libellé de spécimen typographique Headline Large."
-  },
-  "headlineMedium": "En-tete moyen",
-  "@headlineMedium": {
-    "description": "Libellé de spécimen typographique Headline Medium."
-  },
-  "titleLarge": "Grand titre",
-  "@titleLarge": {
-    "description": "Libellé de spécimen typographique Title Large."
-  },
-  "bodyLarge": "Corps grand",
-  "@bodyLarge": {
-    "description": "Libellé de spécimen typographique Body Large."
-  },
-  "spacing": "Espacements",
-  "@spacing": {
-    "description": "Titre de section pour l'aperçu des espacements."
-  },
-  "spacingValues": "Espacements: 4 / 8 / 12 / 16 / 24",
-  "@spacingValues": {
-    "description": "Texte listant les valeurs d'espacement de référence."
-  },
-  "elements": "Elements",
-  "@elements": {
-    "description": "Titre de section pour l'aperçu des composants d'interface."
-  },
-  "inputField": "Champ de saisie",
-  "@inputField": {
-    "description": "Libellé de champ de saisie dans l'aperçu."
-  },
-  "inputHint": "Lorem ipsum",
-  "@inputHint": {
-    "description": "Texte d'exemple affiché en hint dans le champ de saisie."
-  },
-  "cardTitle": "Titre de carte",
-  "@cardTitle": {
-    "description": "Titre d'exemple affiché dans une carte de démonstration."
-  },
-  "listTileTitle": "ListTile",
-  "@listTileTitle": {
-    "description": "Titre d'exemple affiché dans un ListTile."
-  },
-  "loremWord": "Lorem ipsum",
-  "@loremWord": {
-    "description": "Mot de démonstration utilisé pour les aperçus de texte."
-  },
-  "loremShort": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-  "@loremShort": {
-    "description": "Phrase courte de démonstration pour les aperçus."
   },
   "loremParagraph": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent imperdiet mi sed diam consequat convallis. In eget lectus varius, commodo tortor quis, accumsan ante. Cras et massa eu lacus auctor pretium. Aliquam eu tincidunt mi, pharetra auctor ante. Maecenas in ex viverra, porta nisl sed, dictum ante. Sed vitae velit rhoncus, finibus leo accumsan, eleifend turpis. Nulla facilisi. Duis a erat dui. Nulla dignissim felis non massa mattis ornare.\n\nSed auctor fermentum ligula sed gravida. Pellentesque euismod mauris eget lorem maximus, nec consequat ex lobortis. Curabitur vel sodales purus, eu mattis dolor. Quisque pharetra ipsum vel felis eleifend laoreet. Maecenas neque lorem, cursus mattis felis ut, volutpat consectetur urna. Nulla sit amet sem sit amet urna faucibus aliquam. Mauris sit amet rhoncus lorem, in placerat tellus. Proin viverra efficitur maximus. Praesent hendrerit leo at bibendum imperdiet. Ut massa justo, facilisis eget ex non, gravida elementum nunc. Praesent finibus erat orci, at viverra lorem auctor et. In at enim malesuada dui ultricies viverra. Nam interdum dui lectus.\n\nMorbi at est posuere, lacinia odio id, malesuada urna. Mauris ac condimentum turpis. Nunc vel luctus eros. Proin ac metus in augue interdum gravida at in purus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. In elementum commodo massa, ut ultrices odio porta sed. Maecenas vulputate porta finibus. Aenean venenatis facilisis luctus.",
   "@loremParagraph": {

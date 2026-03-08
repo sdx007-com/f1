@@ -21,22 +21,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeTitle => 'Home';
 
   @override
-  String get testPageTitle => 'Test Page';
-
-  @override
-  String get graphicCharterPageTitle => 'Graphic charter';
-
-  @override
   String get navigation => 'Navigation';
 
   @override
   String get destinationHome => 'Home';
-
-  @override
-  String get destinationTestPage => 'Test page';
-
-  @override
-  String get destinationGraphicChart => 'Graphic Chart';
 
   @override
   String get themeSettings => 'Theme settings';
@@ -93,8 +81,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get preview => 'Preview';
 
   @override
-  String get previewTitleOnSurfaceContainer =>
-      'Title (onSurface text on Surface Container)';
+  String get previewTitleOnSurfaceContainer => 'Title (onSurface text on Surface Container)';
 
   @override
   String get previewTitleOnSurface => 'Title (onSurface text on Surface)';
@@ -103,8 +90,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get title => 'Title';
 
   @override
-  String get previewDescription =>
-      'This is a preview of the typography and colors.';
+  String get previewDescription => 'This is a preview of the typography and colors.';
 
   @override
   String get primary => 'Primary';
@@ -143,55 +129,5 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageFlagFrench => '🇫🇷';
 
   @override
-  String get headings => 'Headings';
-
-  @override
-  String get displayLarge => 'Display Large';
-
-  @override
-  String get displayMedium => 'Display Medium';
-
-  @override
-  String get headlineLarge => 'Headline Large';
-
-  @override
-  String get headlineMedium => 'Headline Medium';
-
-  @override
-  String get titleLarge => 'Title Large';
-
-  @override
-  String get bodyLarge => 'Body Large';
-
-  @override
-  String get spacing => 'Spacing';
-
-  @override
-  String get spacingValues => 'Spacing: 4 / 8 / 12 / 16 / 24';
-
-  @override
-  String get elements => 'Elements';
-
-  @override
-  String get inputField => 'Input field';
-
-  @override
-  String get inputHint => 'Lorem ipsum';
-
-  @override
-  String get cardTitle => 'Card title';
-
-  @override
-  String get listTileTitle => 'ListTile';
-
-  @override
-  String get loremWord => 'Lorem ipsum';
-
-  @override
-  String get loremShort =>
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit.';
-
-  @override
-  String get loremParagraph =>
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent imperdiet mi sed diam consequat convallis. In eget lectus varius, commodo tortor quis, accumsan ante. Cras et massa eu lacus auctor pretium. Aliquam eu tincidunt mi, pharetra auctor ante. Maecenas in ex viverra, porta nisl sed, dictum ante. Sed vitae velit rhoncus, finibus leo accumsan, eleifend turpis. Nulla facilisi. Duis a erat dui. Nulla dignissim felis non massa mattis ornare.\n\nSed auctor fermentum ligula sed gravida. Pellentesque euismod mauris eget lorem maximus, nec consequat ex lobortis. Curabitur vel sodales purus, eu mattis dolor. Quisque pharetra ipsum vel felis eleifend laoreet. Maecenas neque lorem, cursus mattis felis ut, volutpat consectetur urna. Nulla sit amet sem sit amet urna faucibus aliquam. Mauris sit amet rhoncus lorem, in placerat tellus. Proin viverra efficitur maximus. Praesent hendrerit leo at bibendum imperdiet. Ut massa justo, facilisis eget ex non, gravida elementum nunc. Praesent finibus erat orci, at viverra lorem auctor et. In at enim malesuada dui ultricies viverra. Nam interdum dui lectus.\n\nMorbi at est posuere, lacinia odio id, malesuada urna. Mauris ac condimentum turpis. Nunc vel luctus eros. Proin ac metus in augue interdum gravida at in purus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. In elementum commodo massa, ut ultrices odio porta sed. Maecenas vulputate porta finibus. Aenean venenatis facilisis luctus.';
+  String get loremParagraph => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent imperdiet mi sed diam consequat convallis. In eget lectus varius, commodo tortor quis, accumsan ante. Cras et massa eu lacus auctor pretium. Aliquam eu tincidunt mi, pharetra auctor ante. Maecenas in ex viverra, porta nisl sed, dictum ante. Sed vitae velit rhoncus, finibus leo accumsan, eleifend turpis. Nulla facilisi. Duis a erat dui. Nulla dignissim felis non massa mattis ornare.\n\nSed auctor fermentum ligula sed gravida. Pellentesque euismod mauris eget lorem maximus, nec consequat ex lobortis. Curabitur vel sodales purus, eu mattis dolor. Quisque pharetra ipsum vel felis eleifend laoreet. Maecenas neque lorem, cursus mattis felis ut, volutpat consectetur urna. Nulla sit amet sem sit amet urna faucibus aliquam. Mauris sit amet rhoncus lorem, in placerat tellus. Proin viverra efficitur maximus. Praesent hendrerit leo at bibendum imperdiet. Ut massa justo, facilisis eget ex non, gravida elementum nunc. Praesent finibus erat orci, at viverra lorem auctor et. In at enim malesuada dui ultricies viverra. Nam interdum dui lectus.\n\nMorbi at est posuere, lacinia odio id, malesuada urna. Mauris ac condimentum turpis. Nunc vel luctus eros. Proin ac metus in augue interdum gravida at in purus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. In elementum commodo massa, ut ultrices odio porta sed. Maecenas vulputate porta finibus. Aenean venenatis facilisis luctus.';
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../l10n/feature_test_localizations.dart';
+import '../l10n/feature_test_l10n.dart';
 
 class FeatureTestPage extends StatelessWidget {
   const FeatureTestPage({super.key});

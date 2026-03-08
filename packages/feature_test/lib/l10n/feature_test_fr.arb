@@ -1,0 +1,99 @@
+{
+  "@@locale": "fr",
+  "destinationTestPage": "Page de test",
+  "@destinationTestPage": {
+    "description": "Libellé de destination pour accéder à la page de test."
+  },
+  "destinationGraphicChart": "Charte graphique",
+  "@destinationGraphicChart": {
+    "description": "Libellé de destination pour accéder à la charte graphique."
+  },
+  "testPageTitle": "Page de test",
+  "@testPageTitle": {
+    "description": "Titre de la page de test."
+  },
+  "graphicCharterPageTitle": "Charte graphique",
+  "@graphicCharterPageTitle": {
+    "description": "Titre de la page de charte graphique."
+  },
+  "headings": "Titres",
+  "@headings": {
+    "description": "Titre de section pour l'aperçu des styles de titres."
+  },
+  "displayLarge": "Affichage grand",
+  "@displayLarge": {
+    "description": "Libellé de spécimen typographique Display Large."
+  },
+  "displayMedium": "Affichage moyen",
+  "@displayMedium": {
+    "description": "Libellé de spécimen typographique Display Medium."
+  },
+  "headlineLarge": "En-tete grand",
+  "@headlineLarge": {
+    "description": "Libellé de spécimen typographique Headline Large."
+  },
+  "headlineMedium": "En-tete moyen",
+  "@headlineMedium": {
+    "description": "Libellé de spécimen typographique Headline Medium."
+  },
+  "titleLarge": "Grand titre",
+  "@titleLarge": {
+    "description": "Libellé de spécimen typographique Title Large."
+  },
+  "bodyLarge": "Corps grand",
+  "@bodyLarge": {
+    "description": "Libellé de spécimen typographique Body Large."
+  },
+  "spacing": "Espacements",
+  "@spacing": {
+    "description": "Titre de section pour l'aperçu des espacements."
+  },
+  "spacingValues": "Espacements: 4 / 8 / 12 / 16 / 24",
+  "@spacingValues": {
+    "description": "Texte listant les valeurs d'espacement de référence."
+  },
+  "elements": "Elements",
+  "@elements": {
+    "description": "Titre de section pour l'aperçu des composants d'interface."
+  },
+  "primary": "Primaire",
+  "@primary": {
+    "description": "Libellé du rôle de couleur primaire."
+  },
+  "outlined": "Contour",
+  "@outlined": {
+    "description": "Libellé d'exemple pour le bouton Outlined."
+  },
+  "textButton": "Texte",
+  "@textButton": {
+    "description": "Libellé d'exemple pour le bouton texte."
+  },
+  "inputField": "Champ de saisie",
+  "@inputField": {
+    "description": "Libellé de champ de saisie dans l'aperçu."
+  },
+  "inputHint": "Lorem ipsum",
+  "@inputHint": {
+    "description": "Texte d'exemple affiché en hint dans le champ de saisie."
+  },
+  "cardTitle": "Titre de carte",
+  "@cardTitle": {
+    "description": "Titre d'exemple affiché dans une carte de démonstration."
+  },
+  "listTileTitle": "ListTile",
+  "@listTileTitle": {
+    "description": "Titre d'exemple affiché dans un ListTile."
+  },
+  "loremWord": "Lorem ipsum",
+  "@loremWord": {
+    "description": "Mot de démonstration utilisé pour les aperçus de texte."
+  },
+  "loremShort": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+  "@loremShort": {
+    "description": "Phrase courte de démonstration pour les aperçus."
+  },
+  "loremParagraph": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent imperdiet mi sed diam consequat convallis. In eget lectus varius, commodo tortor quis, accumsan ante. Cras et massa eu lacus auctor pretium. Aliquam eu tincidunt mi, pharetra auctor ante. Maecenas in ex viverra, porta nisl sed, dictum ante. Sed vitae velit rhoncus, finibus leo accumsan, eleifend turpis. Nulla facilisi.",
+  "@loremParagraph": {
+    "description": "Paragraphe utilisé dans la page de contenu du package test."
+  }
+}

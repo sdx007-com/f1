@@ -23,3 +23,6 @@ melos:
     test:
       description: Run tests across all workspace packages.
       run: dart run melos exec --fail-fast --dir-exists=test -- "flutter test"
+    l10n:
+      description: Generate localization code across workspace packages.
+      run: dart run melos exec --fail-fast --dir-exists=lib/l10n -- "flutter gen-l10n"

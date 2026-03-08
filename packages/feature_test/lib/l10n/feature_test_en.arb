@@ -1,0 +1,99 @@
+{
+  "@@locale": "en",
+  "destinationTestPage": "Test page",
+  "@destinationTestPage": {
+    "description": "Navigation destination label for test page."
+  },
+  "destinationGraphicChart": "Graphic Chart",
+  "@destinationGraphicChart": {
+    "description": "Navigation destination label for graphic charter page."
+  },
+  "testPageTitle": "Test Page",
+  "@testPageTitle": {
+    "description": "Title for the test page."
+  },
+  "graphicCharterPageTitle": "Graphic charter",
+  "@graphicCharterPageTitle": {
+    "description": "Title for the graphic charter page."
+  },
+  "headings": "Headings",
+  "@headings": {
+    "description": "Section title for heading typography samples."
+  },
+  "displayLarge": "Display Large",
+  "@displayLarge": {
+    "description": "Typography specimen label for Display Large."
+  },
+  "displayMedium": "Display Medium",
+  "@displayMedium": {
+    "description": "Typography specimen label for Display Medium."
+  },
+  "headlineLarge": "Headline Large",
+  "@headlineLarge": {
+    "description": "Typography specimen label for Headline Large."
+  },
+  "headlineMedium": "Headline Medium",
+  "@headlineMedium": {
+    "description": "Typography specimen label for Headline Medium."
+  },
+  "titleLarge": "Title Large",
+  "@titleLarge": {
+    "description": "Typography specimen label for Title Large."
+  },
+  "bodyLarge": "Body Large",
+  "@bodyLarge": {
+    "description": "Typography specimen label for Body Large."
+  },
+  "spacing": "Spacing",
+  "@spacing": {
+    "description": "Section title for spacing preview."
+  },
+  "spacingValues": "Spacing: 4 / 8 / 12 / 16 / 24",
+  "@spacingValues": {
+    "description": "Text listing the reference spacing scale values."
+  },
+  "elements": "Elements",
+  "@elements": {
+    "description": "Section title for UI element previews."
+  },
+  "primary": "Primary",
+  "@primary": {
+    "description": "Label for the primary color role."
+  },
+  "outlined": "Outlined",
+  "@outlined": {
+    "description": "Sample label for the outlined button style."
+  },
+  "textButton": "Text",
+  "@textButton": {
+    "description": "Sample label for the text button style."
+  },
+  "inputField": "Input field",
+  "@inputField": {
+    "description": "Input field label used in the preview."
+  },
+  "inputHint": "Lorem ipsum",
+  "@inputHint": {
+    "description": "Hint text shown in the sample input field."
+  },
+  "cardTitle": "Card title",
+  "@cardTitle": {
+    "description": "Sample title shown inside a demo card."
+  },
+  "listTileTitle": "ListTile",
+  "@listTileTitle": {
+    "description": "Sample title shown in a demo ListTile."
+  },
+  "loremWord": "Lorem ipsum",
+  "@loremWord": {
+    "description": "Single-word lorem sample used in typography preview."
+  },
+  "loremShort": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+  "@loremShort": {
+    "description": "Short lorem sentence used in preview content."
+  },
+  "loremParagraph": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent imperdiet mi sed diam consequat convallis. In eget lectus varius, commodo tortor quis, accumsan ante. Cras et massa eu lacus auctor pretium. Aliquam eu tincidunt mi, pharetra auctor ante. Maecenas in ex viverra, porta nisl sed, dictum ante. Sed vitae velit rhoncus, finibus leo accumsan, eleifend turpis. Nulla facilisi.",
+  "@loremParagraph": {
+    "description": "Paragraph text used in feature test page content."
+  }
+}
