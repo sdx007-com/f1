@@ -1,10 +1,10 @@
 # AGENTS.md
-Ce projet est un monorepo Dart/Flutter utilisant Melos. Il cibles les environements web ; mobiles (Android et iOS) ; desktop (Windows, macOS, Linux). Il se veut respecter les concepts Adaptive/responsible. Et il utilise Marterial 3 pour le theme
+Ce projet est un monorepo Dart/Flutter utilisant Melos. Il cible les environnements web ; mobiles (Android et iOS) ; desktop (Windows, macOS, Linux). Il se veut respectueux des concepts Adaptive/responsive. Et il utilise Material 3 pour le thème.
 
 ## Comportement de l'agent
 - L'agent ne lance pas de commande en écriture sans consentement explicite de l'utilisateur, sauf si l'utilisateur demande explicitement cette commande dans le tour courant.
 - L'agent ne lance jamais de commande `git`, `dart`, `flutter` ou `melos`; il demande à l'utilisateur de les lancer.
-- L'agent DOIT respecter les règles et good practices de Flutter relative à la version Flutter du projet ainsi que les good practices relative au dépendance utilisé.
+- L'agent DOIT respecter les règles et good practices de Flutter relatives à la version Flutter du projet ainsi que les good practices relatives aux dépendances utilisées.
 - L'agent DOIT avertir l'utilisateur lorsque l'utilisation d'une dépendance ou d'une fonctionnalité ne respecte pas les licences d'origine, ou fait l'objet d'une mise en conformité légale introduite par un brevet en vigueur.
 
 ## PROJET (application & packages)
