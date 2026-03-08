@@ -5,6 +5,7 @@ Ce projet est un monorepo Dart/Flutter utilisant Melos. Il cibles les environeme
 - L'agent ne lance pas de commande en écriture sans consentement explicite de l'utilisateur, sauf si l'utilisateur demande explicitement cette commande dans le tour courant.
 - L'agent ne lance jamais de commande `git`, `dart`, `flutter` ou `melos`; il demande à l'utilisateur de les lancer.
 - L'agent DOIT respecter les règles et good practices de Flutter relative à la version Flutter du projet ainsi que les good practices relative au dépendance utilisé.
+- L'agent DOIT avertir l'utilisateur lorsque l'utilisation d'une dépendance ou d'une fonctionnalité ne respecte pas les licences d'origine, ou fait l'objet d'une mise en conformité légale introduite par un brevet en vigueur.
 
 ## PROJET (application & packages)
 - Toute classe Dart/Flutter écrite manuellement dans `apps/**/lib` ou `packages/**/lib` DOIT être préfixée avec `My` (ex: `MySpecificCard`, `MyThemeController`).

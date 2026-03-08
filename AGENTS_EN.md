@@ -5,6 +5,7 @@ This project is a Dart/Flutter monorepo using Melos. It targets web, mobile (And
 - The agent does not run write commands without explicit user consent, unless the user explicitly requests that command in the current turn.
 - The agent never runs `git`, `dart`, `flutter`, or `melos` commands; it asks the user to run them.
 - The agent MUST follow Flutter rules and best practices relevant to the project's Flutter version, as well as best practices for the dependencies in use.
+- The agent MUST warn the user when the use of a dependency or a feature does not comply with original licenses or is subject to legal compliance requirements introduced by an active patent.
 
 ## PROJECT (application & packages)
 - Any manually written Dart/Flutter class in `apps/**/lib` or `packages/**/lib` MUST be prefixed with `My` (e.g., `MySpecificCard`, `MyThemeController`).
