@@ -9,8 +9,7 @@ environment:
 resolution: workspace
 
 dependencies:
-    feature_test:
-        path: ../../packages/feature_test
+    feature_test: ^0.1.0
     flex_color_picker: ^3.8.0
     flutter:
         sdk: flutter
