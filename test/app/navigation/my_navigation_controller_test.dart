@@ -6,10 +6,13 @@ void main() {
   test('navigation index changes', () {
     final nav = MyNavigationController();
 
-    nav.setIndex(2);
+    expect(nav.isDashboardVisible, true);
+
+    nav.setIndex(1);
 
     expect(nav.destination, MyAppDestination.page2);
-    expect(nav.index, 2);
+    expect(nav.index, 1);
+    expect(nav.isDashboardVisible, false);
   });
 
   test('setDestination does not notify when unchanged', () {
@@ -20,12 +23,16 @@ void main() {
       notifyCount += 1;
     });
 
-    nav.setDestination(MyAppDestination.home);
+    nav.setDestination(MyAppDestination.page1);
 
-    expect(notifyCount, 0);
+    expect(notifyCount, 1);
+
+    nav.setDestination(MyAppDestination.page1);
+
+    expect(notifyCount, 1);
   });
 
-  test('setIndex does not notify when unchanged', () {
+  test('setIndex and showDashboard notify only when state changes', () {
     final nav = MyNavigationController();
     int notifyCount = 0;
 
@@ -35,6 +42,15 @@ void main() {
 
     nav.setIndex(0);
 
-    expect(notifyCount, 0);
+    expect(notifyCount, 1);
+
+    nav.setIndex(0);
+    expect(notifyCount, 1);
+
+    nav.showDashboard();
+    expect(notifyCount, 2);
+
+    nav.showDashboard();
+    expect(notifyCount, 2);
   });
 }

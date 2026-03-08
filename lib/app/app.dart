@@ -11,51 +11,44 @@ import 'layout/my_adaptive_scaffold.dart';
 import 'locale/my_locale_controller.dart';
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
-    const MyApp({super.key});
+  static const List<Widget> _pages = [TestPage(), GraphicChartPage()];
 
-    static const List<Widget> _pages = [
-        HomePage(),
-        TestPage(),
-        GraphicChartPage(),
-    ];
+  @override
+  Widget build(BuildContext context) {
+    final scope = AppScope.of(context);
 
-    @override
-    Widget build(BuildContext context) {
-
-        final scope = AppScope.of(context);
-
-        return AnimatedBuilder(
-            animation: Listenable.merge([
-                scope.themeController,
-                scope.localeController,
-            ]),
-            builder: (_, _) {
-
+    return AnimatedBuilder(
+      animation: Listenable.merge([
+        scope.themeController,
+        scope.localeController,
+      ]),
+      builder: (_, _) {
         return MaterialApp(
-                    debugShowCheckedModeBanner: false,
-                    locale: scope.localeController.locale,
-                    localizationsDelegates: AppLocalizations.localizationsDelegates,
-                    supportedLocales: MyLocaleController.supportedLocales,
-                    themeMode: scope.themeController.themeMode,
-                    theme: scope.themeController.lightTheme,
-                    darkTheme: scope.themeController.darkTheme,
-                    routes: {
-                        AppRoutes.themeSettings: (_) => const ThemeSettingsPage(),
-                    },
-                    home: AnimatedBuilder(
-                        animation: scope.navigationController,
-                        builder: (_, _) {
-
-                            return MyAdaptiveScaffold(
-                                pages: _pages,
-                                index: scope.navigationController.index,
-                                onNavigation: scope.navigationController.setIndex,
-                            );
-                        },
-                    ),
-                );
+          debugShowCheckedModeBanner: false,
+          locale: scope.localeController.locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: MyLocaleController.supportedLocales,
+          themeMode: scope.themeController.themeMode,
+          theme: scope.themeController.lightTheme,
+          darkTheme: scope.themeController.darkTheme,
+          routes: {AppRoutes.themeSettings: (_) => const ThemeSettingsPage()},
+          home: AnimatedBuilder(
+            animation: scope.navigationController,
+            builder: (_, _) {
+              return MyAdaptiveScaffold(
+                dashboardPage: const HomePage(),
+                isDashboardVisible:
+                    scope.navigationController.isDashboardVisible,
+                pages: _pages,
+                index: scope.navigationController.index,
+                onNavigation: scope.navigationController.setIndex,
+              );
             },
+          ),
         );
-    }
+      },
+    );
+  }
 }

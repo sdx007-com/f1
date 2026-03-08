@@ -4,6 +4,7 @@ import '../../../core/di/app_scope.dart';
 import '../../../core/l10n/l10n.dart';
 import 'my_account_menu_button.dart';
 import 'my_brand_logo.dart';
+import 'my_dashboard_menu_button.dart';
 import 'my_theme_mode_switch.dart';
 
 class MyAppHeader extends StatelessWidget implements PreferredSizeWidget {
@@ -33,6 +34,7 @@ class MyAppHeader extends StatelessWidget implements PreferredSizeWidget {
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: MyThemeModeSwitch(controller: themeController),
         ),
+        const MyDashboardMenuButton(),
         const MyAccountMenuButton(),
       ],
     );

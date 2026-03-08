@@ -7,12 +7,16 @@ import 'my_window_size_class.dart';
 
 class MyAdaptiveScaffold extends StatefulWidget {
   const MyAdaptiveScaffold({
+    required this.dashboardPage,
+    required this.isDashboardVisible,
     required this.pages,
     required this.index,
     required this.onNavigation,
     super.key,
   });
 
+  final Widget dashboardPage;
+  final bool isDashboardVisible;
   final List<Widget> pages;
   final int index;
   final ValueChanged<int> onNavigation;
@@ -22,7 +26,8 @@ class MyAdaptiveScaffold extends StatefulWidget {
 }
 
 class _MyAdaptiveScaffoldState extends State<MyAdaptiveScaffold> {
-  final GlobalKey<ScaffoldState> _mobileScaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> _mobileScaffoldKey =
+      GlobalKey<ScaffoldState>();
   bool _isRailExpanded = true;
 
   @override
@@ -40,6 +45,10 @@ class _MyAdaptiveScaffoldState extends State<MyAdaptiveScaffold> {
   }
 
   Widget _body() {
+    if (widget.isDashboardVisible) {
+      return widget.dashboardPage;
+    }
+
     return IndexedStack(index: widget.index, children: widget.pages);
   }
 

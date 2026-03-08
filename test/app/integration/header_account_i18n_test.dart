@@ -59,6 +59,28 @@ void main() {
     expect(find.text('Mode'), findsOneWidget);
   });
 
+  testWidgets('dashboard menu opens home page content', (tester) async {
+    tester.binding.platformDispatcher.localeTestValue = const Locale('en');
+    addTearDown(tester.binding.platformDispatcher.clearLocaleTestValue);
+
+    await tester.pumpWidget(const AppScope(child: MyApp()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Graphic Chart').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Graphic charter'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.dashboard_customize_outlined));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Home'), findsWidgets);
+    expect(find.text('Graphic charter'), findsNothing);
+  });
+
   testWidgets('account language dropdown disables focus/search on touch', (
     tester,
   ) async {

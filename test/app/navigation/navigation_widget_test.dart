@@ -14,6 +14,10 @@ void main() {
     expect(find.byIcon(Icons.menu), findsOneWidget);
     expect(find.byType(NavigationRail), findsNothing);
     expect(find.text('home'), findsOneWidget);
+    expect(find.text('Home'), findsNothing);
+
+    final navBar = tester.widget<NavigationBar>(find.byType(NavigationBar));
+    expect(navBar.destinations.length, 2);
 
     await tester.tap(find.text('Graphic Chart').last);
     await tester.pumpAndSettle();
@@ -41,9 +45,12 @@ void main() {
 
     rail = tester.widget(find.byType(NavigationRail));
     expect(rail.extended, true);
+    expect(rail.destinations.length, 2);
   });
 
-  testWidgets('desktop: burger toggles rail extended/icon-only', (tester) async {
+  testWidgets('desktop: burger toggles rail extended/icon-only', (
+    tester,
+  ) async {
     await _pumpHost(tester, viewportSize: const Size(1200, 900));
 
     expect(find.byIcon(Icons.menu), findsOneWidget);
@@ -63,10 +70,14 @@ void main() {
 
     rail = tester.widget(find.byType(NavigationRail));
     expect(rail.extended, true);
+    expect(rail.destinations.length, 2);
   });
 }
 
-Future<void> _pumpHost(WidgetTester tester, {required Size viewportSize}) async {
+Future<void> _pumpHost(
+  WidgetTester tester, {
+  required Size viewportSize,
+}) async {
   await tester.pumpWidget(
     MaterialApp(
       locale: const Locale('en'),
@@ -89,19 +100,22 @@ class _Host extends StatefulWidget {
 
 class _HostState extends State<_Host> {
   int index = 0;
+  bool isDashboardVisible = true;
 
   @override
   Widget build(BuildContext context) {
     return MyAdaptiveScaffold(
+      dashboardPage: const Center(child: Text('home')),
+      isDashboardVisible: isDashboardVisible,
       index: index,
       pages: const [
-        Center(child: Text('home')),
         Center(child: Text('page1')),
         Center(child: Text('page2')),
       ],
       onNavigation: (i) {
         setState(() {
           index = i;
+          isDashboardVisible = false;
         });
       },
     );
