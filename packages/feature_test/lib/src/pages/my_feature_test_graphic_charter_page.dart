@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:feature_test/l10n/feature_test_l10n.dart';
 
-class FeatureTestGraphicCharterPage extends StatelessWidget {
-  const FeatureTestGraphicCharterPage({super.key});
+class MyFeatureTestGraphicCharterPage extends StatelessWidget {
+  const MyFeatureTestGraphicCharterPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -19,14 +19,14 @@ class FeatureTestGraphicCharterPage extends StatelessWidget {
             ),
           ),
         ),
-        const Expanded(child: _FeatureTestGraphicCharterPreview()),
+        const Expanded(child: _MyFeatureTestGraphicCharterPreview()),
       ],
     );
   }
 }
 
-class _FeatureTestGraphicCharterPreview extends StatelessWidget {
-  const _FeatureTestGraphicCharterPreview();
+class _MyFeatureTestGraphicCharterPreview extends StatelessWidget {
+  const _MyFeatureTestGraphicCharterPreview();
 
   @override
   Widget build(BuildContext context) {

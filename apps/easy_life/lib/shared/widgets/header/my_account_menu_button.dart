@@ -2,16 +2,16 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../../core/di/app_scope.dart';
+import '../../../core/di/my_app_scope.dart';
 import '../../../core/l10n/l10n.dart';
-import '../../../core/routing/app_routes.dart';
+import '../../../core/routing/my_app_routes.dart';
 
 class MyAccountMenuButton extends StatelessWidget {
   const MyAccountMenuButton({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final localeController = AppScope.of(context).localeController;
+    final localeController = MyAppScope.of(context).localeController;
     final selectedLanguageCode =
         localeController.locale?.languageCode ??
         Localizations.localeOf(context).languageCode;
@@ -116,7 +116,9 @@ class MyAccountMenuButton extends StatelessWidget {
           switch (selected) {
             case 'theme_settings':
               unawaited(
-                Navigator.of(buttonContext).pushNamed(AppRoutes.themeSettings),
+                Navigator.of(
+                  buttonContext,
+                ).pushNamed(MyAppRoutes.themeSettings),
               );
               return;
             case null:

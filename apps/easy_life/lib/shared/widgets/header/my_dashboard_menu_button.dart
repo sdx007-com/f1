@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/di/app_scope.dart';
+import '../../../core/di/my_app_scope.dart';
 import '../../../core/l10n/l10n.dart';
 
 class MyDashboardMenuButton extends StatelessWidget {
@@ -8,7 +8,7 @@ class MyDashboardMenuButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final navigationController = AppScope.of(context).navigationController;
+    final navigationController = MyAppScope.of(context).navigationController;
     const popupWidth = 240.0;
 
     return Builder(

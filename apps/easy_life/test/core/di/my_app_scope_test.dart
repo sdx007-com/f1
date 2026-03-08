@@ -1,13 +1,13 @@
-import 'package:easy_life/core/di/app_scope.dart';
+import 'package:easy_life/core/di/my_app_scope.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('AppScope exposes controllers', (tester) async {
-    late final AppScopeData captured;
+  testWidgets('MyAppScope exposes controllers', (tester) async {
+    late final MyAppScopeData captured;
 
     await tester.pumpWidget(
-      const AppScope(child: MaterialApp(home: _Reader())),
+      const MyAppScope(child: MaterialApp(home: _Reader())),
     );
 
     captured = _ReaderState.captured!;
@@ -26,11 +26,11 @@ class _Reader extends StatefulWidget {
 }
 
 class _ReaderState extends State<_Reader> {
-  static AppScopeData? captured;
+  static MyAppScopeData? captured;
 
   @override
   Widget build(BuildContext context) {
-    captured = AppScope.of(context);
+    captured = MyAppScope.of(context);
 
     return const SizedBox.shrink();
   }

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'app/app.dart';
-import 'core/di/app_scope.dart';
+import 'app/my_app.dart';
+import 'core/di/my_app_scope.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
-  runApp(const AppScope(child: MyApp()));
+  runApp(const MyAppScope(child: MyApp()));
 }

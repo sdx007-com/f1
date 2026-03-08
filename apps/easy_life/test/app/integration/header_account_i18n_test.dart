@@ -1,5 +1,5 @@
-import 'package:easy_life/app/app.dart';
-import 'package:easy_life/core/di/app_scope.dart';
+import 'package:easy_life/app/my_app.dart';
+import 'package:easy_life/core/di/my_app_scope.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -10,7 +10,7 @@ void main() {
       tester.binding.platformDispatcher.localeTestValue = const Locale('en');
       addTearDown(tester.binding.platformDispatcher.clearLocaleTestValue);
 
-      await tester.pumpWidget(const AppScope(child: MyApp()));
+      await tester.pumpWidget(const MyAppScope(child: MyApp()));
       await tester.pumpAndSettle();
 
       expect(find.text('Home'), findsWidgets);
@@ -32,7 +32,7 @@ void main() {
     tester.binding.platformDispatcher.localeTestValue = const Locale('en');
     addTearDown(tester.binding.platformDispatcher.clearLocaleTestValue);
 
-    await tester.pumpWidget(const AppScope(child: MyApp()));
+    await tester.pumpWidget(const MyAppScope(child: MyApp()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byIcon(Icons.person));
@@ -46,7 +46,7 @@ void main() {
     tester.binding.platformDispatcher.localeTestValue = const Locale('en');
     addTearDown(tester.binding.platformDispatcher.clearLocaleTestValue);
 
-    await tester.pumpWidget(const AppScope(child: MyApp()));
+    await tester.pumpWidget(const MyAppScope(child: MyApp()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byIcon(Icons.person));
@@ -63,7 +63,7 @@ void main() {
     tester.binding.platformDispatcher.localeTestValue = const Locale('en');
     addTearDown(tester.binding.platformDispatcher.clearLocaleTestValue);
 
-    await tester.pumpWidget(const AppScope(child: MyApp()));
+    await tester.pumpWidget(const MyAppScope(child: MyApp()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Graphic Chart').last);
@@ -87,7 +87,7 @@ void main() {
     tester.binding.platformDispatcher.localeTestValue = const Locale('en');
     addTearDown(tester.binding.platformDispatcher.clearLocaleTestValue);
 
-    await tester.pumpWidget(const AppScope(child: MyApp()));
+    await tester.pumpWidget(const MyAppScope(child: MyApp()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byIcon(Icons.person));

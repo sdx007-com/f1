@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/di/app_scope.dart';
+import '../../../core/di/my_app_scope.dart';
 import '../../../core/l10n/l10n.dart';
 import 'my_account_menu_button.dart';
 import 'my_brand_logo.dart';
@@ -14,7 +14,7 @@ class MyAppHeader extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final themeController = AppScope.of(context).themeController;
+    final themeController = MyAppScope.of(context).themeController;
 
     return AppBar(
       automaticallyImplyLeading: false,

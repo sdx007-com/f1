@@ -4,8 +4,8 @@ import 'package:shared_ui/shared_ui.dart';
 import '../../core/l10n/l10n.dart';
 import '../../shared/widgets/my_hero_section.dart';
 
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+class MyHomePage extends StatelessWidget {
+  const MyHomePage({super.key});
 
   @override
   Widget build(BuildContext context) {

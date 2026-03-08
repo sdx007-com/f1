@@ -4,28 +4,28 @@ import '../../app/locale/my_locale_controller.dart';
 import '../../app/navigation/my_navigation_controller.dart';
 import '../../app/theme/my_theme_controller.dart';
 
-class AppScope extends StatefulWidget {
-  const AppScope({required this.child, super.key});
+class MyAppScope extends StatefulWidget {
+  const MyAppScope({required this.child, super.key});
 
   final Widget child;
 
-  static AppScopeData of(BuildContext context) {
+  static MyAppScopeData of(BuildContext context) {
     final scope = context
-        .dependOnInheritedWidgetOfExactType<_AppScopeInherited>();
+        .dependOnInheritedWidgetOfExactType<_MyAppScopeInherited>();
 
     assert(
       scope != null,
-      'AppScope.of() called with a context that does not contain an AppScope.',
+      'MyAppScope.of() called with a context that does not contain an MyAppScope.',
     );
 
     return scope!.data;
   }
 
   @override
-  State<AppScope> createState() => _AppScopeState();
+  State<MyAppScope> createState() => _MyAppScopeState();
 }
 
-class _AppScopeState extends State<AppScope> {
+class _MyAppScopeState extends State<MyAppScope> {
   late final MyThemeController _themeController;
   late final MyNavigationController _navigationController;
   late final MyLocaleController _localeController;
@@ -50,8 +50,8 @@ class _AppScopeState extends State<AppScope> {
 
   @override
   Widget build(BuildContext context) {
-    return _AppScopeInherited(
-      data: AppScopeData(
+    return _MyAppScopeInherited(
+      data: MyAppScopeData(
         themeController: _themeController,
         navigationController: _navigationController,
         localeController: _localeController,
@@ -62,8 +62,8 @@ class _AppScopeState extends State<AppScope> {
 }
 
 @immutable
-class AppScopeData {
-  const AppScopeData({
+class MyAppScopeData {
+  const MyAppScopeData({
     required this.themeController,
     required this.navigationController,
     required this.localeController,
@@ -74,13 +74,13 @@ class AppScopeData {
   final MyLocaleController localeController;
 }
 
-class _AppScopeInherited extends InheritedWidget {
-  const _AppScopeInherited({required this.data, required super.child});
+class _MyAppScopeInherited extends InheritedWidget {
+  const _MyAppScopeInherited({required this.data, required super.child});
 
-  final AppScopeData data;
+  final MyAppScopeData data;
 
   @override
-  bool updateShouldNotify(_AppScopeInherited oldWidget) {
+  bool updateShouldNotify(_MyAppScopeInherited oldWidget) {
     return false;
   }
 }

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/l10n/l10n.dart';
 import '../../shared/widgets/header/my_app_header.dart';
 import '../modules/my_feature_module.dart';
-import 'my_window_size_class.dart';
+import 'my_window_size_class_resolver.dart';
 
 class MyAdaptiveScaffold extends StatefulWidget {
   const MyAdaptiveScaffold({

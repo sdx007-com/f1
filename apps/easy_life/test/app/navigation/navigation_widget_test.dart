@@ -1,7 +1,7 @@
 import 'package:easy_life/app/layout/my_adaptive_scaffold.dart';
 import 'package:easy_life/app/locale/my_locale_controller.dart';
 import 'package:easy_life/app/modules/my_feature_module.dart';
-import 'package:easy_life/core/di/app_scope.dart';
+import 'package:easy_life/core/di/my_app_scope.dart';
 import 'package:easy_life/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -86,7 +86,7 @@ Future<void> _pumpHost(
       supportedLocales: MyLocaleController.supportedLocales,
       home: MediaQuery(
         data: MediaQueryData(size: viewportSize),
-        child: const AppScope(child: _Host()),
+        child: const MyAppScope(child: _Host()),
       ),
     ),
   );

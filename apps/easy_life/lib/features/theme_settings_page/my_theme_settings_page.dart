@@ -4,18 +4,18 @@ import 'package:flutter/material.dart';
 import '../../app/theme/my_theme_mode_setting.dart';
 import '../../app/theme/my_theme_palette.dart';
 import '../../app/theme/my_theme_typography.dart';
-import '../../core/di/app_scope.dart';
+import '../../core/di/my_app_scope.dart';
 import '../../core/l10n/l10n.dart';
-import '../../shared/widgets/graphic_charter_theme_preview/graphic_charter_theme.dart';
+import '../../shared/widgets/graphic_charter_theme_preview/my_graphic_charter_theme_preview.dart';
 
-class ThemeSettingsPage extends StatefulWidget {
-  const ThemeSettingsPage({super.key});
+class MyThemeSettingsPage extends StatefulWidget {
+  const MyThemeSettingsPage({super.key});
 
   @override
-  State<ThemeSettingsPage> createState() => _ThemeSettingsPageState();
+  State<MyThemeSettingsPage> createState() => _MyThemeSettingsPageState();
 }
 
-class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
+class _MyThemeSettingsPageState extends State<MyThemeSettingsPage> {
   Future<void> _pickCustomColor(
     BuildContext context, {
     required Color initialColor,
@@ -84,7 +84,7 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final controller = AppScope.of(context).themeController;
+    final controller = MyAppScope.of(context).themeController;
     final l10n = context.l10n;
 
     return AnimatedBuilder(
@@ -221,7 +221,7 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
               const SizedBox(height: 24),
 
               const SizedBox(height: 24),
-              GraphicCharterThemePreview(
+              MyGraphicCharterThemePreview(
                 lightScheme: controller.lightTheme.colorScheme,
                 darkScheme: controller.darkTheme.colorScheme,
               ),

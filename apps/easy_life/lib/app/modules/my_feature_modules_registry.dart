@@ -10,7 +10,7 @@ List<MyFeatureModule> buildMyFeatureModules() {
       navigationLabel: (context) => context.featureTestL10n.destinationTestPage,
       iconOutlined: Icons.looks_one_outlined,
       iconFilled: Icons.looks_one,
-      page: const FeatureTestPage(),
+      page: const MyFeatureTestPage(),
       localizationsDelegates: const [FeatureTestLocalizations.delegate],
     ),
     MyFeatureModule(
@@ -19,7 +19,7 @@ List<MyFeatureModule> buildMyFeatureModules() {
           context.featureTestL10n.destinationGraphicChart,
       iconOutlined: Icons.looks_two_outlined,
       iconFilled: Icons.looks_two,
-      page: const FeatureTestGraphicCharterPage(),
+      page: const MyFeatureTestGraphicCharterPage(),
       localizationsDelegates: const [FeatureTestLocalizations.delegate],
     ),
   ]);

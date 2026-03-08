@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../core/di/app_scope.dart';
-import '../core/routing/app_routes.dart';
-import '../features/home_page/home_page.dart';
-import '../features/theme_settings_page/theme_settings_page.dart';
+import '../core/di/my_app_scope.dart';
+import '../core/routing/my_app_routes.dart';
+import '../features/home_page/my_home_page.dart';
+import '../features/theme_settings_page/my_theme_settings_page.dart';
 import '../l10n/app_localizations.dart';
 import 'layout/my_adaptive_scaffold.dart';
 import 'locale/my_locale_controller.dart';
@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scope = AppScope.of(context);
+    final scope = MyAppScope.of(context);
 
     return AnimatedBuilder(
       animation: Listenable.merge([
@@ -45,12 +45,14 @@ class MyApp extends StatelessWidget {
           themeMode: scope.themeController.themeMode,
           theme: scope.themeController.lightTheme,
           darkTheme: scope.themeController.darkTheme,
-          routes: {AppRoutes.themeSettings: (_) => const ThemeSettingsPage()},
+          routes: {
+            MyAppRoutes.themeSettings: (_) => const MyThemeSettingsPage(),
+          },
           home: AnimatedBuilder(
             animation: scope.navigationController,
             builder: (_, _) {
               return MyAdaptiveScaffold(
-                dashboardPage: const HomePage(),
+                dashboardPage: const MyHomePage(),
                 isDashboardVisible:
                     scope.navigationController.isDashboardVisible,
                 modules: _modules,

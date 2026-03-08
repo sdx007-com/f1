@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n/l10n.dart';
 
-class GraphicCharterThemePreview extends StatelessWidget {
-  const GraphicCharterThemePreview({
+class MyGraphicCharterThemePreview extends StatelessWidget {
+  const MyGraphicCharterThemePreview({
     required this.lightScheme,
     required this.darkScheme,
     super.key,
@@ -202,7 +202,7 @@ class GraphicCharterThemePreview extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 12),
-        const _PreviewFormDemo(),
+        const _MyPreviewFormDemo(),
       ],
     );
   }
@@ -243,8 +243,8 @@ class GraphicCharterThemePreview extends StatelessWidget {
   }
 
   Widget _buildTonalPalettesGrid(BuildContext context) {
-    final rows = <_TonalRow>[
-      _TonalRow('Primary', lightScheme.primary, const <String>[
+    final rows = <_MyTonalRow>[
+      _MyTonalRow('Primary', lightScheme.primary, const <String>[
         'Primary0',
         'Primary10',
         'Primary20',
@@ -259,7 +259,7 @@ class GraphicCharterThemePreview extends StatelessWidget {
         'Primary99',
         'Primary100',
       ]),
-      _TonalRow('Secondary', lightScheme.secondary, const <String>[
+      _MyTonalRow('Secondary', lightScheme.secondary, const <String>[
         'Secondary0',
         'Secondary10',
         'Secondary20',
@@ -274,7 +274,7 @@ class GraphicCharterThemePreview extends StatelessWidget {
         'Secondary99',
         'Secondary100',
       ]),
-      _TonalRow('Tertiary', lightScheme.tertiary, const <String>[
+      _MyTonalRow('Tertiary', lightScheme.tertiary, const <String>[
         'Tertiary0',
         'Tertiary10',
         'Tertiary20',
@@ -289,7 +289,7 @@ class GraphicCharterThemePreview extends StatelessWidget {
         'Tertiary99',
         'Tertiary100',
       ]),
-      _TonalRow('Error', lightScheme.error, const <String>[
+      _MyTonalRow('Error', lightScheme.error, const <String>[
         'Error0',
         'Error10',
         'Error20',
@@ -304,7 +304,7 @@ class GraphicCharterThemePreview extends StatelessWidget {
         'Error99',
         'Error100',
       ]),
-      _TonalRow('Neutral', lightScheme.surface, const <String>[
+      _MyTonalRow('Neutral', lightScheme.surface, const <String>[
         'Neutral0',
         'Neutral10',
         'Neutral20',
@@ -319,7 +319,7 @@ class GraphicCharterThemePreview extends StatelessWidget {
         'Neutral99',
         'Neutral100',
       ]),
-      _TonalRow(
+      _MyTonalRow(
         'Neutral Variant',
         lightScheme.surfaceContainerHighest,
         const <String>[
@@ -397,130 +397,130 @@ class GraphicCharterThemePreview extends StatelessWidget {
 
   Widget _buildThemeGrid(BuildContext context, ColorScheme scheme) {
     final isLight = scheme.brightness == Brightness.light;
-    final rows = <_TokenRow>[
-      _TokenRow('Primary', [
-        _TokenCell(
+    final rows = <_MyTokenRow>[
+      _MyTokenRow('Primary', [
+        _MyTokenCell(
           'Primary',
           scheme.primary,
           isLight ? 'Primary40' : 'Primary80',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'On Primary',
           scheme.onPrimary,
           isLight ? 'Primary100' : 'Primary20',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'Primary Container',
           scheme.primaryContainer,
           isLight ? 'Primary90' : 'Primary30',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'On Primary Container',
           scheme.onPrimaryContainer,
           isLight ? 'Primary10' : 'Primary90',
         ),
       ]),
-      _TokenRow('Secondary', [
-        _TokenCell(
+      _MyTokenRow('Secondary', [
+        _MyTokenCell(
           'Secondary',
           scheme.secondary,
           isLight ? 'Secondary40' : 'Secondary80',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'On Secondary',
           scheme.onSecondary,
           isLight ? 'Secondary100' : 'Secondary20',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'Secondary Container',
           scheme.secondaryContainer,
           isLight ? 'Secondary90' : 'Secondary30',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'On Secondary Container',
           scheme.onSecondaryContainer,
           isLight ? 'Secondary10' : 'Secondary90',
         ),
       ]),
-      _TokenRow('Tertiary', [
-        _TokenCell(
+      _MyTokenRow('Tertiary', [
+        _MyTokenCell(
           'Tertiary',
           scheme.tertiary,
           isLight ? 'Tertiary40' : 'Tertiary80',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'On Tertiary',
           scheme.onTertiary,
           isLight ? 'Tertiary100' : 'Tertiary20',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'Tertiary Container',
           scheme.tertiaryContainer,
           isLight ? 'Tertiary90' : 'Tertiary30',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'On Tertiary Container',
           scheme.onTertiaryContainer,
           isLight ? 'Tertiary10' : 'Tertiary90',
         ),
       ]),
-      _TokenRow('Error', [
-        _TokenCell('Error', scheme.error, isLight ? 'Error40' : 'Error80'),
-        _TokenCell(
+      _MyTokenRow('Error', [
+        _MyTokenCell('Error', scheme.error, isLight ? 'Error40' : 'Error80'),
+        _MyTokenCell(
           'On Error',
           scheme.onError,
           isLight ? 'Error100' : 'Error20',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'Error Container',
           scheme.errorContainer,
           isLight ? 'Error90' : 'Error30',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'On Error Container',
           scheme.onErrorContainer,
           isLight ? 'Error10' : 'Error90',
         ),
       ]),
-      _TokenRow('Neutral', [
-        _TokenCell(
+      _MyTokenRow('Neutral', [
+        _MyTokenCell(
           'Background',
           scheme.surface,
           isLight ? 'Neutral99' : 'Neutral10',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'On Background',
           scheme.onSurface,
           isLight ? 'Neutral10' : 'Neutral90',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'Surface',
           scheme.surface,
           isLight ? 'Neutral99' : 'Neutral10',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'On Surface',
           scheme.onSurface,
           isLight ? 'Neutral10' : 'Neutral90',
         ),
       ]),
-      _TokenRow('Neutral Variant', [
-        _TokenCell(
+      _MyTokenRow('Neutral Variant', [
+        _MyTokenCell(
           'Surface Variant',
           scheme.surfaceContainerHighest,
           isLight ? 'NeutralVariant90' : 'NeutralVariant30',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'On Surface Variant',
           scheme.onSurfaceVariant,
           isLight ? 'NeutralVariant30' : 'NeutralVariant80',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'Outline',
           scheme.outline,
           isLight ? 'NeutralVariant50' : 'NeutralVariant60',
         ),
-        _TokenCell(
+        _MyTokenCell(
           'Outline Variant',
           scheme.outlineVariant,
           isLight ? 'NeutralVariant80' : 'NeutralVariant30',
@@ -577,22 +577,22 @@ class GraphicCharterThemePreview extends StatelessWidget {
     final lightContainerBackground = lightScheme.surface;
     final darkContainerBackground = darkScheme.surface;
 
-    final lightRows = <_SurfaceGridRow>[
-      const _SurfaceGridRow(0, 'Surface', ''),
-      const _SurfaceGridRow(1, 'Surface at +1', '+ 5% Primary'),
-      const _SurfaceGridRow(2, 'Surface at +2', '+ 8% Primary'),
-      const _SurfaceGridRow(3, 'Surface at +3', '+ 11% Primary'),
-      const _SurfaceGridRow(4, 'Surface at +4', '+ 12% Primary'),
-      const _SurfaceGridRow(5, 'Surface at +5', '+ 14% Primary'),
+    final lightRows = <_MySurfaceGridRow>[
+      const _MySurfaceGridRow(0, 'Surface', ''),
+      const _MySurfaceGridRow(1, 'Surface at +1', '+ 5% Primary'),
+      const _MySurfaceGridRow(2, 'Surface at +2', '+ 8% Primary'),
+      const _MySurfaceGridRow(3, 'Surface at +3', '+ 11% Primary'),
+      const _MySurfaceGridRow(4, 'Surface at +4', '+ 12% Primary'),
+      const _MySurfaceGridRow(5, 'Surface at +5', '+ 14% Primary'),
     ];
 
-    final darkRows = <_SurfaceGridRow>[
-      const _SurfaceGridRow(0, 'Surface', ''),
-      const _SurfaceGridRow(1, 'Surface at +1', '+ 5% Primary'),
-      const _SurfaceGridRow(2, 'Surface at +2', '+ 8% Primary'),
-      const _SurfaceGridRow(3, 'Surface at +3', '+ 11% Primary'),
-      const _SurfaceGridRow(4, 'Surface at +4', '+ 12% Primary'),
-      const _SurfaceGridRow(5, 'Surface at +5', '+ 14% Primary'),
+    final darkRows = <_MySurfaceGridRow>[
+      const _MySurfaceGridRow(0, 'Surface', ''),
+      const _MySurfaceGridRow(1, 'Surface at +1', '+ 5% Primary'),
+      const _MySurfaceGridRow(2, 'Surface at +2', '+ 8% Primary'),
+      const _MySurfaceGridRow(3, 'Surface at +3', '+ 11% Primary'),
+      const _MySurfaceGridRow(4, 'Surface at +4', '+ 12% Primary'),
+      const _MySurfaceGridRow(5, 'Surface at +5', '+ 14% Primary'),
     ];
 
     final borderColor = Theme.of(context).colorScheme.outlineVariant;
@@ -665,7 +665,7 @@ class GraphicCharterThemePreview extends StatelessWidget {
   Widget _buildSingleSurfaceGrid(
     BuildContext context, {
     required ColorScheme scheme,
-    required List<_SurfaceGridRow> rows,
+    required List<_MySurfaceGridRow> rows,
   }) {
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -849,41 +849,41 @@ class GraphicCharterThemePreview extends StatelessWidget {
   }
 }
 
-class _TonalRow {
-  const _TonalRow(this.label, this.baseColor, this.bottomRightLabels);
+class _MyTonalRow {
+  const _MyTonalRow(this.label, this.baseColor, this.bottomRightLabels);
   final String label;
   final Color baseColor;
   final List<String> bottomRightLabels;
 }
 
-class _TokenCell {
-  const _TokenCell(this.label, this.color, this.tokenLabel);
+class _MyTokenCell {
+  const _MyTokenCell(this.label, this.color, this.tokenLabel);
   final String label;
   final Color color;
   final String tokenLabel;
 }
 
-class _TokenRow {
-  const _TokenRow(this.label, this.cells);
+class _MyTokenRow {
+  const _MyTokenRow(this.label, this.cells);
   final String label;
-  final List<_TokenCell> cells;
+  final List<_MyTokenCell> cells;
 }
 
-class _SurfaceGridRow {
-  const _SurfaceGridRow(this.elevationLevel, this.topLeft, this.bottomRight);
+class _MySurfaceGridRow {
+  const _MySurfaceGridRow(this.elevationLevel, this.topLeft, this.bottomRight);
   final int elevationLevel;
   final String topLeft;
   final String bottomRight;
 }
 
-class _PreviewFormDemo extends StatefulWidget {
-  const _PreviewFormDemo();
+class _MyPreviewFormDemo extends StatefulWidget {
+  const _MyPreviewFormDemo();
 
   @override
-  State<_PreviewFormDemo> createState() => _PreviewFormDemoState();
+  State<_MyPreviewFormDemo> createState() => _MyPreviewFormDemoState();
 }
 
-class _PreviewFormDemoState extends State<_PreviewFormDemo> {
+class _MyPreviewFormDemoState extends State<_MyPreviewFormDemo> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _dateController = TextEditingController();
   final TextEditingController _searchController = TextEditingController();
