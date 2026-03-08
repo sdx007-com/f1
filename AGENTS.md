@@ -1,9 +1,10 @@
 # AGENTS.md
-Ce projet est un monorepo Dart/Flutter utilisant Melos.
+Ce projet est un monorepo Dart/Flutter utilisant Melos. Il cibles les environements web ; mobiles (Android et iOS) ; desktop (Windows, macOS, Linux). Il se veut respecter les concepts Adaptive/responsible. Et il utilise Marterial 3 pour le theme
 
 ## Comportement de l'agent
 - L'agent ne lance pas de commande en écriture sans consentement explicite de l'utilisateur, sauf si l'utilisateur demande explicitement cette commande dans le tour courant.
-- L'agent ne lance jamais de commande `dart`, `flutter` ou `melos`; il demande à l'utilisateur de les lancer.
+- L'agent ne lance jamais de commande `git`, `dart`, `flutter` ou `melos`; il demande à l'utilisateur de les lancer.
+- L'agent DOIT respecter les règles et good practices de Flutter relative à la version Flutter du projet ainsi que les good practices relative au dépendance utilisé.
 
 ## PROJET (application & packages)
 - Toute classe Dart/Flutter écrite manuellement dans `apps/**/lib` ou `packages/**/lib` DOIT être préfixée avec `My` (ex: `MySpecificCard`, `MyThemeController`).
