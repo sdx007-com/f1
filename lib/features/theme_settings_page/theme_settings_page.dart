@@ -82,42 +82,6 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
     );
   }
 
-  Widget _buildPreviewContent(
-    BuildContext context,
-    ColorScheme colorScheme, {
-    required String title,
-  }) {
-    final l10n = context.l10n;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(title, style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 8),
-        Text(l10n.previewDescription),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            FilledButton(onPressed: () {}, child: Text(l10n.primary)),
-            FilledButton.tonal(onPressed: () {}, child: Text(l10n.secondary)),
-            FilledButton(
-              onPressed: () {},
-              style: FilledButton.styleFrom(
-                backgroundColor: colorScheme.tertiary,
-                foregroundColor: colorScheme.onTertiary,
-              ),
-              child: Text(l10n.tertiary),
-            ),
-            OutlinedButton(onPressed: () {}, child: Text(l10n.outlined)),
-            TextButton(onPressed: () {}, child: Text(l10n.textButton)),
-          ],
-        ),
-      ],
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final controller = AppScope.of(context).themeController;
@@ -256,27 +220,6 @@ class _ThemeSettingsPageState extends State<ThemeSettingsPage> {
 
               const SizedBox(height: 24),
 
-              Text(l10n.preview, style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: 8),
-
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: _buildPreviewContent(
-                    context,
-                    colorScheme,
-                    title: l10n.previewTitleOnSurfaceContainer,
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 16),
-
-              _buildPreviewContent(
-                context,
-                colorScheme,
-                title: l10n.previewTitleOnSurface,
-              ),
               const SizedBox(height: 24),
               GraphicCharterThemePreview(
                 lightScheme: controller.lightTheme.colorScheme,

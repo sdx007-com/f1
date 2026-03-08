@@ -1,6 +1,9 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+
+import '../../../core/l10n/l10n.dart';
 
 class GraphicCharterThemePreview extends StatelessWidget {
   const GraphicCharterThemePreview({
@@ -79,6 +82,126 @@ class GraphicCharterThemePreview extends StatelessWidget {
           borderColor: borderColor,
           child: _buildSurfacesGrid(context),
         ),
+        const SizedBox(height: 12),
+        _panel(
+          context,
+          title: context.l10n.preview,
+          borderColor: borderColor,
+          child: _buildPreviewExamples(context),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPreviewExamples(BuildContext context) {
+    final l10n = context.l10n;
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildPreviewBlock(
+          context,
+          colorScheme,
+          title: l10n.previewTitleOnSurface,
+        ),
+        const SizedBox(height: 16),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: _buildPreviewBlock(
+              context,
+              colorScheme,
+              title: l10n.previewTitleOnSurfaceContainer,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPreviewBlock(
+    BuildContext context,
+    ColorScheme colorScheme, {
+    required String title,
+  }) {
+    final l10n = context.l10n;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 8),
+        Text(l10n.previewDescription),
+        const SizedBox(height: 12),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  FilledButton(onPressed: () {}, child: Text(l10n.primary)),
+                  FilledButton.tonal(
+                    onPressed: () {},
+                    child: Text(l10n.secondary),
+                  ),
+                  FilledButton(
+                    onPressed: () {},
+                    style: FilledButton.styleFrom(
+                      backgroundColor: colorScheme.tertiary,
+                      foregroundColor: colorScheme.onTertiary,
+                    ),
+                    child: Text(l10n.tertiary),
+                  ),
+                  OutlinedButton(onPressed: () {}, child: Text(l10n.outlined)),
+                  TextButton(onPressed: () {}, child: Text(l10n.textButton)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Tooltip(
+              message: 'Open dialog preview',
+              child: Badge(
+                label: const Text('1'),
+                child: IconButton.filledTonal(
+                  onPressed: () {
+                    unawaited(
+                      showDialog<void>(
+                      context: context,
+                      builder: (dialogContext) {
+                        return AlertDialog(
+                          title: const Text('Dialog Example'),
+                          content: const Text(
+                            'Hover or long-press the info icon to preview tooltip.',
+                          ),
+                          actions: [
+                            Tooltip(
+                              message: 'This tooltip is inside the dialog',
+                              child: IconButton(
+                                onPressed: () {},
+                                icon: const Icon(Icons.info_outline),
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () => Navigator.of(dialogContext).pop(),
+                              child: const Text('Close'),
+                            ),
+                          ],
+                        );
+                      },
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.notifications_outlined),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        const _PreviewFormDemo(),
       ],
     );
   }
@@ -792,4 +915,285 @@ class _SurfaceGridRow {
   final int elevationLevel;
   final String topLeft;
   final String bottomRight;
+}
+
+class _PreviewFormDemo extends StatefulWidget {
+  const _PreviewFormDemo();
+
+  @override
+  State<_PreviewFormDemo> createState() => _PreviewFormDemoState();
+}
+
+class _PreviewFormDemoState extends State<_PreviewFormDemo> {
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _dateController = TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
+
+  double _sliderValue = 30;
+  bool _isChecked = true;
+  bool _isSwitched = false;
+  String _radioValue = 'A';
+  String _dropdownValue = 'Option A';
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _dateController.dispose();
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pickDate() async {
+    final now = DateTime.now();
+    final selected = await showDatePicker(
+      context: context,
+      initialDate: now,
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100, 12, 31),
+    );
+
+    if (selected == null) {
+      return;
+    }
+
+    setState(() {
+      _dateController.text = _formatDate(selected);
+    });
+  }
+
+  String _formatDate(DateTime date) {
+    final month = date.month.toString().padLeft(2, '0');
+    final day = date.day.toString().padLeft(2, '0');
+    return '${date.year}-$month-$day';
+  }
+
+  void _showSnackBar(
+    String message, {
+    required Color backgroundColor,
+    required Color foregroundColor,
+  }) {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    if (messenger == null) {
+      return;
+    }
+
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          backgroundColor: backgroundColor,
+          behavior: SnackBarBehavior.floating,
+          action: SnackBarAction(
+            label: 'OK',
+            textColor: foregroundColor,
+            onPressed: () {},
+          ),
+        ),
+      );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final progress = (_sliderValue / 100).clamp(0.0, 1.0);
+
+    final inputColumn = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          controller: _nameController,
+          decoration: const InputDecoration(
+            labelText: 'Text Input',
+            hintText: 'Write something',
+            border: OutlineInputBorder(),
+          ),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _dateController,
+          readOnly: true,
+          onTap: _pickDate,
+          decoration: InputDecoration(
+            labelText: 'Date Picker',
+            hintText: 'Select a date',
+            border: const OutlineInputBorder(),
+            suffixIcon: IconButton(
+              onPressed: _pickDate,
+              icon: const Icon(Icons.calendar_month),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        DropdownButtonFormField<String>(
+          initialValue: _dropdownValue,
+          decoration: const InputDecoration(
+            labelText: 'Dropdown',
+            border: OutlineInputBorder(),
+          ),
+          items: const [
+            DropdownMenuItem(value: 'Option A', child: Text('Option A')),
+            DropdownMenuItem(value: 'Option B', child: Text('Option B')),
+            DropdownMenuItem(value: 'Option C', child: Text('Option C')),
+          ],
+          onChanged: (value) {
+            if (value == null) {
+              return;
+            }
+            setState(() {
+              _dropdownValue = value;
+            });
+          },
+        ),
+      ],
+    );
+
+    final optionsColumn = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        RadioGroup<String>(
+          groupValue: _radioValue,
+          onChanged: (value) {
+            if (value == null) {
+              return;
+            }
+            setState(() {
+              _radioValue = value;
+            });
+          },
+          child: const Column(
+            children: [
+              RadioListTile<String>(
+                contentPadding: EdgeInsets.zero,
+                title: Text('Radio A'),
+                value: 'A',
+              ),
+              RadioListTile<String>(
+                contentPadding: EdgeInsets.zero,
+                title: Text('Radio B'),
+                value: 'B',
+              ),
+            ],
+          ),
+        ),
+        CheckboxListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Checkbox'),
+          value: _isChecked,
+          onChanged: (value) {
+            if (value == null) {
+              return;
+            }
+            setState(() {
+              _isChecked = value;
+            });
+          },
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Switch'),
+          value: _isSwitched,
+          onChanged: (value) {
+            setState(() {
+              _isSwitched = value;
+            });
+          },
+        ),
+      ],
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isCompact = constraints.maxWidth < 720;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (isCompact)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  inputColumn,
+                  const SizedBox(height: 12),
+                  optionsColumn,
+                ],
+              )
+            else
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: inputColumn),
+                  const SizedBox(width: 16),
+                  Expanded(child: optionsColumn),
+                ],
+              ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                const Text('Slider'),
+                Expanded(
+                  child: Slider(
+                    max: 100,
+                    value: _sliderValue,
+                    onChanged: (value) {
+                      setState(() {
+                        _sliderValue = value;
+                      });
+                    },
+                  ),
+                ),
+                Text(_sliderValue.toStringAsFixed(0)),
+              ],
+            ),
+            const SizedBox(height: 12),
+            SearchBar(
+              controller: _searchController,
+              hintText: 'Search...',
+              leading: const Icon(Icons.search),
+              onChanged: (_) => setState(() {}),
+            ),
+            const SizedBox(height: 12),
+            LinearProgressIndicator(value: progress),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => _showSnackBar(
+                      'Info message',
+                      backgroundColor: colorScheme.primaryContainer,
+                      foregroundColor: colorScheme.onPrimaryContainer,
+                    ),
+                    child: const Text('Snackbar Info'),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => _showSnackBar(
+                      'Error message',
+                      backgroundColor: colorScheme.errorContainer,
+                      foregroundColor: colorScheme.onErrorContainer,
+                    ),
+                    child: const Text('Snackbar Error'),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => _showSnackBar(
+                      'Success message',
+                      backgroundColor: Colors.green.shade700,
+                      foregroundColor: Colors.white,
+                    ),
+                    child: const Text('Snackbar Success'),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+  }
 }
