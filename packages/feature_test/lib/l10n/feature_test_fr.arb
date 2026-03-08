@@ -91,9 +91,5 @@
   "loremShort": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
   "@loremShort": {
     "description": "Phrase courte de démonstration pour les aperçus."
-  },
-  "loremParagraph": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent imperdiet mi sed diam consequat convallis. In eget lectus varius, commodo tortor quis, accumsan ante. Cras et massa eu lacus auctor pretium. Aliquam eu tincidunt mi, pharetra auctor ante. Maecenas in ex viverra, porta nisl sed, dictum ante. Sed vitae velit rhoncus, finibus leo accumsan, eleifend turpis. Nulla facilisi.",
-  "@loremParagraph": {
-    "description": "Paragraphe utilisé dans la page de contenu du package test."
   }
 }

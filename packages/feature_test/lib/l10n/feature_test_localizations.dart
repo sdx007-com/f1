@@ -238,12 +238,6 @@ abstract class FeatureTestLocalizations {
   /// In en, this message translates to:
   /// **'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'**
   String get loremShort;
-
-  /// Paragraph text used in feature test page content.
-  ///
-  /// In en, this message translates to:
-  /// **'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent imperdiet mi sed diam consequat convallis. In eget lectus varius, commodo tortor quis, accumsan ante. Cras et massa eu lacus auctor pretium. Aliquam eu tincidunt mi, pharetra auctor ante. Maecenas in ex viverra, porta nisl sed, dictum ante. Sed vitae velit rhoncus, finibus leo accumsan, eleifend turpis. Nulla facilisi.'**
-  String get loremParagraph;
 }
 
 class _FeatureTestLocalizationsDelegate

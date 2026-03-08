@@ -7,6 +7,7 @@ environment:
 workspace:
   - apps/easy_life_app
   - packages/feature_test
+  - packages/shared_ui
 
 dev_dependencies:
   melos: ^7.1.1

@@ -77,8 +77,4 @@ class FeatureTestLocalizationsEn extends FeatureTestLocalizations {
   @override
   String get loremShort =>
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit.';
-
-  @override
-  String get loremParagraph =>
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent imperdiet mi sed diam consequat convallis. In eget lectus varius, commodo tortor quis, accumsan ante. Cras et massa eu lacus auctor pretium. Aliquam eu tincidunt mi, pharetra auctor ante. Maecenas in ex viverra, porta nisl sed, dictum ante. Sed vitae velit rhoncus, finibus leo accumsan, eleifend turpis. Nulla facilisi.';
 }

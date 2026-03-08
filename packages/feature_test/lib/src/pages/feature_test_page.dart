@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:shared_ui/shared_ui.dart';
 
-import '../l10n/feature_test_l10n.dart';
+import 'package:feature_test/l10n/feature_test_l10n.dart';
 
 class FeatureTestPage extends StatelessWidget {
   const FeatureTestPage({super.key});
@@ -19,23 +20,8 @@ class FeatureTestPage extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineMedium,
           ),
         ),
-        const _FeatureLoremParagraph(),
+        const MyLoremParagraph(),
       ],
-    );
-  }
-}
-
-class _FeatureLoremParagraph extends StatelessWidget {
-  const _FeatureLoremParagraph();
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Text(
-        context.featureTestL10n.loremParagraph,
-        style: Theme.of(context).textTheme.bodyLarge,
-      ),
     );
   }
 }

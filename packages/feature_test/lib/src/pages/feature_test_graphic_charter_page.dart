@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../l10n/feature_test_l10n.dart';
+import 'package:feature_test/l10n/feature_test_l10n.dart';
 
 class FeatureTestGraphicCharterPage extends StatelessWidget {
   const FeatureTestGraphicCharterPage({super.key});

@@ -2,4 +2,4 @@ arb-dir: lib/l10n
 template-arb-file: feature_test_en.arb
 output-localization-file: feature_test_localizations.dart
 output-class: FeatureTestLocalizations
-output-dir: lib/src/l10n
+output-dir: lib/l10n

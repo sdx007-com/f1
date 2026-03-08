@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:shared_ui/shared_ui.dart';
 
 import '../../core/l10n/l10n.dart';
 import '../../shared/widgets/my_hero_section.dart';
-import '../../shared/widgets/my_lorem_paragraph.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
