@@ -12,6 +12,10 @@ dev_dependencies:
   melos: ^7.1.1
 
 melos:
+  name: easy_life
+  packages:
+    - apps/**
+    - packages/**
   scripts:
     analyze:
       description: Run static analysis across all workspace packages.
