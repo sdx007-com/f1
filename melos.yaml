@@ -1,0 +1,13 @@
+name: easy_life
+
+packages:
+  - apps/**
+  - packages/**
+
+scripts:
+  analyze:
+    description: Run static analysis across all workspace packages.
+    run: dart run melos exec --fail-fast -- "flutter analyze"
+  test:
+    description: Run tests across all workspace packages.
+    run: dart run melos exec --fail-fast --dir-exists=test -- "flutter test"
